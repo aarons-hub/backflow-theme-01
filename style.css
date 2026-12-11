@@ -1,5 +1,9 @@
 /*
-Theme Name: Backflow
+Theme Name: Backflow Central Theme
 Template: ipsum
 Version: 1.0.2
 */
+
+body {
+  border: 2px solid blue;
+}
