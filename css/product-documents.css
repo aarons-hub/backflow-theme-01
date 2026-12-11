@@ -1,0 +1,65 @@
+/* Product documents and repair video pop-up. */
+
+.backflow-docs:empty {
+	display: none;
+}
+
+.backflow-docs__links,
+.backflow-docs__parts {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.backflow-docs__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+}
+
+.backflow-docs__heading {
+	margin-block: 1.5rem 0.5rem;
+}
+
+.backflow-docs__sku {
+	margin-inline-start: 0.5em;
+	opacity: 0.7;
+	font-size: 0.875em;
+}
+
+/* Pop-up: no padding, so a click on the dialog itself is a click on the backdrop. */
+.backflow-video-modal {
+	width: min(90vw, 960px);
+	padding: 0;
+	border: 0;
+	background: #000;
+	overflow: visible;
+}
+
+.backflow-video-modal::backdrop {
+	background: rgb(0 0 0 / 0.75);
+}
+
+.backflow-video-modal__frame {
+	aspect-ratio: 16 / 9;
+}
+
+.backflow-video-modal__frame iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.backflow-video-modal__close {
+	position: absolute;
+	top: -2.75rem;
+	right: 0;
+	padding: 0.25rem 0.5rem;
+	border: 0;
+	background: none;
+	color: #fff;
+	font-size: 2rem;
+	line-height: 1;
+	cursor: pointer;
+}

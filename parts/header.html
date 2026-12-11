@@ -1,0 +1,31 @@
+<!-- wp:group {"metadata":{"name":"Header Default","patternName":"ipsum/header-default","description":"The theme’s default header, with the site title and tagline on the left and the navigation on the right.","categories":["header"]},"className":"bc-custom","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<div
+  class="wp-block-group bc-custom"
+  style="
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: var(--wp--preset--spacing--50);
+    padding-right: var(--wp--preset--spacing--40);
+    padding-bottom: var(--wp--preset--spacing--60);
+    padding-left: var(--wp--preset--spacing--40);
+  "
+>
+  <!-- wp:group {"metadata":{"name":"Header Row"},"align":"full","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+  <div class="wp-block-group alignfull">
+    <!-- wp:group {"metadata":{"name":"Title and Tagline"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+    <div class="wp-block-group">
+      <!-- wp:pattern {"slug":"backflow/site-logo"} /-->
+
+      <!-- wp:site-tagline {"style":{"layout":{"selfStretch":"fill","flexSize":null}}} /-->
+    </div>
+    <!-- /wp:group -->
+
+    <!-- wp:navigation {"ref":4,"overlay":"navigation-overlay","icon":"menu","overlayBackgroundColor":"base","overlayTextColor":"contrast","metadata":{"ignoredHookedBlocks":["woocommerce/customer-account"]},"fontSize":"small","layout":{"type":"flex","justifyContent":"right"},"ariaLabel":"Primary"} /-->
+
+    <!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon","style":{"typography":{"fontSize":"var(\u002d\u002dwp\u002d\u002dpreset\u002d\u002dfont-size\u002d\u002dmedium)"}}} /-->
+
+    <!-- wp:woocommerce/mini-cart {"style":{"typography":{"fontSize":"var(\u002d\u002dwp\u002d\u002dpreset\u002d\u002dfont-size\u002d\u002dmedium)"}}} /-->
+  </div>
+  <!-- /wp:group -->
+</div>
+<!-- /wp:group -->

@@ -1,0 +1,248 @@
+<?php
+
+/**
+ * WooCommerce customisations: trade role and pricing, login for pricing.
+ *
+ * Loaded from functions.php only when WooCommerce is active.
+ *
+ * @package Backflow
+ */
+
+/**
+ * Create the 'trade' role, with the same capabilities as a customer.
+ *
+ * Runs when the theme is activated; roles are stored in the database.
+ *
+ * @return void
+ */
+function backflow_add_trade_role()
+{
+	if (get_role('trade')) {
+		return;
+	}
+	$customer = get_role('customer');
+	add_role('trade', 'Trade', $customer ? $customer->capabilities : array('read' => true));
+}
+
+add_action('after_switch_theme', 'backflow_add_trade_role');
+
+/**
+ * Whether the current visitor gets the trade discount.
+ *
+ * Skipped in the dashboard (but not in AJAX) so staff with the trade role
+ * don't get discounted prices when creating or editing orders.
+ *
+ * @return bool
+ */
+function backflow_is_trade_user()
+{
+	if (!is_user_logged_in() || (is_admin() && !wp_doing_ajax())) {
+		return false;
+	}
+	return in_array('trade', (array) wp_get_current_user()->roles, true);
+}
+
+/**
+ * 5% off for users with the 'trade' role.
+ *
+ * @param string|float $price Product price.
+ * @return string|float
+ */
+function backflow_trade_price($price)
+{
+	if ('' === $price || !backflow_is_trade_user()) {
+		return $price;
+	}
+	return round((float) $price * 0.95, 2);
+}
+
+add_filter('woocommerce_product_get_price', 'backflow_trade_price', 99);
+add_filter('woocommerce_product_variation_get_price', 'backflow_trade_price', 99);
+
+// Variable product price ranges come from a cache, so discount those too.
+add_filter('woocommerce_variation_prices_price', 'backflow_trade_price', 99);
+add_filter('woocommerce_variation_prices_sale_price', 'backflow_trade_price', 99);
+
+/**
+ * Keep separate cached variation prices for trade and non-trade users.
+ *
+ * @param array $hash Data used to build the cache key.
+ * @return array
+ */
+function backflow_trade_price_hash($hash)
+{
+	$hash[] = backflow_is_trade_user() ? 'trade' : 'retail';
+	return $hash;
+}
+
+add_filter('woocommerce_get_variation_prices_hash', 'backflow_trade_price_hash', 99);
+
+/**
+ * Show "-5.00%" above the line price in the classic cart and mini-cart.
+ *
+ * @param string $html Line price HTML.
+ * @return string
+ */
+function backflow_trade_cart_label($html)
+{
+	if (!backflow_is_trade_user()) {
+		return $html;
+	}
+	return '<small class="trade-discount">-5.00%</small><br>' . $html;
+}
+
+add_filter('woocommerce_cart_item_price', 'backflow_trade_cart_label', 10);
+
+/*
+ * Login for pricing: visitors who aren't logged in see no prices and
+ * can't buy; product buttons become "Login for pricing" instead.
+ */
+
+/**
+ * URL of the login page (WooCommerce My Account).
+ *
+ * @return string
+ */
+function backflow_login_url()
+{
+	return wc_get_page_permalink('myaccount');
+}
+
+/**
+ * Hide prices from logged-out visitors.
+ *
+ * @param string $html Price HTML.
+ * @return string
+ */
+function backflow_hide_price($html)
+{
+	return is_user_logged_in() ? $html : '';
+}
+
+add_filter('woocommerce_get_price_html', 'backflow_hide_price', 99);
+
+/**
+ * Logged-out visitors can't add anything to the cart.
+ *
+ * @param bool $purchasable Whether the product can be bought.
+ * @return bool
+ */
+function backflow_guest_purchasable($purchasable)
+{
+	return is_user_logged_in() ? $purchasable : false;
+}
+
+add_filter('woocommerce_is_purchasable', 'backflow_guest_purchasable', 99);
+add_filter('woocommerce_variation_is_purchasable', 'backflow_guest_purchasable', 99);
+
+/**
+ * Product list buttons say "Login for pricing" for logged-out visitors.
+ *
+ * @param string $text Button text.
+ * @return string
+ */
+function backflow_guest_button_text($text)
+{
+	return is_user_logged_in() ? $text : __('Login for pricing', 'backflow');
+}
+
+add_filter('woocommerce_product_add_to_cart_text', 'backflow_guest_button_text', 99);
+
+/**
+ * Product list buttons link to the login page for logged-out visitors.
+ *
+ * @param string $url Button URL.
+ * @return string
+ */
+function backflow_guest_button_url($url)
+{
+	return is_user_logged_in() ? $url : backflow_login_url();
+}
+
+add_filter('woocommerce_product_add_to_cart_url', 'backflow_guest_button_url', 99);
+
+/**
+ * The "Login for pricing" button.
+ *
+ * @return string
+ */
+function backflow_login_button()
+{
+	return sprintf(
+		'<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
+		esc_url(backflow_login_url()),
+		esc_html__('Login for pricing', 'backflow')
+	);
+}
+
+/**
+ * On the product page, swap the add-to-cart form for a login button.
+ *
+ * Variable products keep their form so a size can still be chosen (and its
+ * documents shown); see backflow_guest_variation_button().
+ *
+ * @param string $content Block HTML.
+ * @param array  $block   Block data.
+ * @return string
+ */
+function backflow_guest_add_to_cart_form($content, $block)
+{
+	if (is_user_logged_in() || 'woocommerce/add-to-cart-form' !== $block['blockName']) {
+		return $content;
+	}
+	$product = wc_get_product(get_the_ID());
+	if ($product && $product->is_type('variable')) {
+		return $content;
+	}
+	return backflow_login_button();
+}
+
+add_filter('render_block', 'backflow_guest_add_to_cart_form', 10, 2);
+
+/**
+ * Variable products: logged-out visitors get the login button in place of
+ * the quantity and Add to cart button.
+ *
+ * @return void
+ */
+function backflow_guest_variation_button()
+{
+	if (is_user_logged_in()) {
+		return;
+	}
+	remove_action('woocommerce_single_variation', 'woocommerce_single_variation_add_to_cart_button', 20);
+	add_action('woocommerce_single_variation', 'backflow_echo_login_button', 20);
+}
+
+add_action('wp', 'backflow_guest_variation_button');
+
+/**
+ * Echo the login button (for use as an action).
+ *
+ * @return void
+ */
+function backflow_echo_login_button()
+{
+	echo backflow_login_button(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in backflow_login_button().
+}
+
+/**
+ * Show the account icon in the header, not the logged-in user's avatar.
+ *
+ * The Customer Account block uses the avatar when there is one and falls
+ * back to its icon otherwise, so return no avatar for that block only.
+ *
+ * @param string|null $avatar Avatar HTML, or null to build it normally.
+ * @param mixed       $id_or_email User.
+ * @param array       $args   Avatar arguments.
+ * @return string|null
+ */
+function backflow_account_block_avatar($avatar, $id_or_email, $args)
+{
+	if (isset($args['class']) && false !== strpos(implode(' ', (array) $args['class']), 'wc-block-customer-account__avatar')) {
+		return '';
+	}
+	return $avatar;
+}
+
+add_filter('pre_get_avatar', 'backflow_account_block_avatar', 10, 3);
