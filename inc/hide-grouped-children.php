@@ -9,14 +9,16 @@
  * @package Backflow
  */
 
-// Build (and cache) a list of every product that belongs to a grouped product.
-function bc_get_grouped_child_ids() {
-	$ids = get_transient( 'bc_grouped_child_ids' );
-	if ( false !== $ids ) {
-		return $ids;
+// Build (and cache) a map of every product that belongs to a grouped product:
+// child ID => grouped product ID. A child in more than one grouped product
+// keeps the first one found.
+function bc_get_grouped_child_parents() {
+	$map = get_transient( 'bc_grouped_child_parents' );
+	if ( false !== $map ) {
+		return $map;
 	}
 
-	$ids     = [];
+	$map     = [];
 	$parents = wc_get_products( [
 		'type'   => 'grouped',
 		'status' => 'publish',
@@ -24,13 +26,27 @@ function bc_get_grouped_child_ids() {
 	] );
 
 	foreach ( $parents as $parent ) {
-		$ids = array_merge( $ids, $parent->get_children() );
+		foreach ( array_map( 'absint', $parent->get_children() ) as $child_id ) {
+			if ( $child_id && ! isset( $map[ $child_id ] ) ) {
+				$map[ $child_id ] = $parent->get_id();
+			}
+		}
 	}
 
-	$ids = array_values( array_unique( array_map( 'absint', $ids ) ) );
-	set_transient( 'bc_grouped_child_ids', $ids, DAY_IN_SECONDS );
+	set_transient( 'bc_grouped_child_parents', $map, DAY_IN_SECONDS );
 
-	return $ids;
+	return $map;
+}
+
+// Every product that belongs to a grouped product.
+function bc_get_grouped_child_ids() {
+	return array_keys( bc_get_grouped_child_parents() );
+}
+
+// The grouped product a product belongs to, or 0 if none.
+function bc_get_grouped_parent_id( $child_id ) {
+	$map = bc_get_grouped_child_parents();
+	return isset( $map[ $child_id ] ) ? $map[ $child_id ] : 0;
 }
 
 // Exclude those products from the shop, category, tag and brand archives.
@@ -51,7 +67,7 @@ add_action( 'woocommerce_product_query', function ( $query ) {
 // Refresh the cached list whenever a product is saved, trashed or deleted.
 function bc_clear_grouped_child_cache( $post_id ) {
 	if ( 'product' === get_post_type( $post_id ) ) {
-		delete_transient( 'bc_grouped_child_ids' );
+		delete_transient( 'bc_grouped_child_parents' );
 	}
 }
 add_action( 'save_post', 'bc_clear_grouped_child_cache' );
