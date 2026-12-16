@@ -4,7 +4,8 @@
  * Product documents, parts and repair video, per product and per variation (size).
  *
  * A variation uses its own value when it has one, otherwise the product's.
- * Shown on the product page with the [backflow_product_documents] shortcode.
+ * Shown on product pages after the add-to-cart block, or wherever the
+ * [backflow_product_documents] shortcode is placed.
  * Loaded from functions.php only when WooCommerce is active.
  *
  * @package Backflow
@@ -311,21 +312,62 @@ function backflow_docs_html($product)
 }
 
 /**
- * [backflow_product_documents]: the current product's documents. On variable
- * products the script swaps in the chosen size's documents.
+ * The documents box for a product. On variable products the script swaps in
+ * the chosen size's documents.
+ *
+ * Shown once per product: the box after the add-to-cart block and the
+ * shortcode share this, so a template that also has the shortcode doesn't
+ * show it twice.
+ *
+ * @param int $product_id Product ID.
+ * @return string
+ */
+function backflow_docs_box($product_id)
+{
+	static $shown = array();
+
+	$product = wc_get_product($product_id);
+	if (!$product || isset($shown[$product->get_id()])) {
+		return '';
+	}
+	$shown[$product->get_id()] = true;
+
+	return '<div class="backflow-docs" data-backflow-docs>' . backflow_docs_html($product) . '</div>';
+}
+
+/**
+ * [backflow_product_documents]: the current product's documents, for placing
+ * the box somewhere else. Not needed on product pages, which get it after
+ * the add-to-cart block.
  *
  * @return string
  */
 function backflow_docs_shortcode()
 {
-	$product = wc_get_product(get_the_ID());
-	if (!$product) {
-		return '';
-	}
-	return '<div class="backflow-docs" data-backflow-docs>' . backflow_docs_html($product) . '</div>';
+	return backflow_docs_box(get_the_ID());
 }
 
 add_shortcode('backflow_product_documents', 'backflow_docs_shortcode');
+
+/**
+ * Add the documents box after the add-to-cart block on product pages, so it
+ * shows whatever the template.
+ *
+ * @param string   $block_content Block HTML.
+ * @param array    $parsed_block  Unused.
+ * @param WP_Block $instance      Block instance, for the product ID.
+ * @return string
+ */
+function backflow_docs_after_add_to_cart($block_content, $parsed_block, $instance)
+{
+	if (!is_product()) {
+		return $block_content;
+	}
+	$product_id = !empty($instance->context['postId']) ? $instance->context['postId'] : get_the_ID();
+	return $block_content . backflow_docs_box($product_id);
+}
+
+add_filter('render_block_woocommerce/add-to-cart-form', 'backflow_docs_after_add_to_cart', 10, 3);
 
 /**
  * Send each size's documents with its variation data.
