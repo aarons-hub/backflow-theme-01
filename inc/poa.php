@@ -135,17 +135,17 @@ function backflow_poa_empty_range($html, $product)
 add_filter('woocommerce_variable_empty_price_html', 'backflow_poa_empty_range', 10, 2);
 
 /*
- * Enquiry link: Enquire about this goes to the Contact page, and pre-fills the
+ * Enquiry link: Enquire about this goes to the Enquiry page, and pre-fills the
  * Forminator enquiry form with the product and SKU.
  *
  * Requires: in Forminator form 3240, set the "Product" field to pre-populate
  * from the query parameter `enquiry_item`, and (optionally) a SKU field from
  * `enquiry_sku`. Do NOT use `product` as a parameter name: WordPress treats
- * ?product= as a WooCommerce product lookup and the Contact page 404s.
+ * ?product= as a WooCommerce product lookup and the Enquiry page 404s.
  */
 
-/** Contact page path and query parameter names: change here if needed. */
-const BACKFLOW_ENQUIRY_PAGE_PATH  = 'contact';
+/** Enquiry page path and query parameter names: change here if needed. */
+const BACKFLOW_ENQUIRY_PAGE_PATH  = 'enquiry';
 const BACKFLOW_ENQUIRY_ITEM_PARAM = 'enquiry_item';
 const BACKFLOW_ENQUIRY_SKU_PARAM  = 'enquiry_sku';
 
@@ -174,8 +174,8 @@ function backflow_enquiry_item_label(WC_Product $product): string
 }
 
 /**
- * URL to the Contact page with the item and SKU pre-filled, e.g.
- * https://backflowcentral.store/contact/?enquiry_item=Ames%202000SS%20DCV%20Valve%20%E2%80%93%2065mm%2C%20Table%20E&enquiry_sku=DCVAmes2000SS-065-TE
+ * URL to the Enquiry page with the item and SKU pre-filled, e.g.
+ * https://backflowcentral.store/enquiry/?enquiry_item=Ames%202000SS%20DCV%20Valve%20%E2%80%93%2065mm%2C%20Table%20E&enquiry_sku=DCVAmes2000SS-065-TE
  *
  * @param WC_Product|int $product Product/variation object or ID.
  * @return string Unescaped URL: run esc_url() when printing.
