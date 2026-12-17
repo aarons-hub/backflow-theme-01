@@ -27,10 +27,11 @@ function backflow_add_trade_role()
 add_action('after_switch_theme', 'backflow_add_trade_role');
 
 /**
- * Whether the current visitor gets the trade discount.
+ * Whether the current visitor gets the trade discount: users with the
+ * 'trade' or 'administrator' role.
  *
- * Skipped in the dashboard (but not in AJAX) so staff with the trade role
- * don't get discounted prices when creating or editing orders.
+ * Skipped in the dashboard (but not in AJAX) so staff don't get discounted
+ * prices when creating or editing orders.
  *
  * @return bool
  */
@@ -39,11 +40,12 @@ function backflow_is_trade_user()
 	if (!is_user_logged_in() || (is_admin() && !wp_doing_ajax())) {
 		return false;
 	}
-	return in_array('trade', (array) wp_get_current_user()->roles, true);
+	$roles = (array) wp_get_current_user()->roles;
+	return in_array('trade', $roles, true) || in_array('administrator', $roles, true);
 }
 
 /**
- * 5% off for users with the 'trade' role.
+ * 5% off for trade users (see backflow_is_trade_user()).
  *
  * @param string|float $price Product price.
  * @return string|float
