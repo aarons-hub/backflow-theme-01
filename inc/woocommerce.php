@@ -246,3 +246,28 @@ function backflow_account_block_avatar($avatar, $id_or_email, $args)
 }
 
 add_filter('pre_get_avatar', 'backflow_account_block_avatar', 10, 3);
+
+/**
+ * Heading above the up-sells on product pages: "Repair parts for {SKU}",
+ * or just "Repair parts" when the product has no SKU.
+ *
+ * WooCommerce escapes the heading when it prints it.
+ *
+ * @param string $heading Default heading.
+ * @return string
+ */
+function backflow_upsells_heading($heading)
+{
+	$current = isset($GLOBALS['product']) && $GLOBALS['product'] instanceof WC_Product
+		? $GLOBALS['product']
+		: wc_get_product(get_the_ID());
+	$sku = $current instanceof WC_Product ? $current->get_sku() : '';
+
+	if ('' === $sku) {
+		return __('Repair parts', 'backflow');
+	}
+	/* translators: %s: product SKU */
+	return sprintf(__('Repair parts for %s', 'backflow'), $sku);
+}
+
+add_filter('woocommerce_product_upsells_products_heading', 'backflow_upsells_heading');
