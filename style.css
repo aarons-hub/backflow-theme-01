@@ -11,6 +11,6 @@ body {
 }
 
 .wp-child-theme-backflow-theme-01 .wp-block-woocommerce-product-details {
-  max-width: 1075px;
-  border: 1px solid blue !important;
+  max-width: 1088px;
+  margin-right: 0 !important;
 }
