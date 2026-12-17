@@ -131,7 +131,7 @@
     },
     "layout": {
       "contentSize": "1440px",
-      "wideSize": "1600px"
+      "wideSize": "1440px"
     },
     "typography": {
       "defaultFontSizes": false,
