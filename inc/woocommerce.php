@@ -297,3 +297,26 @@ add_filter('woocommerce_variable_price_html', 'backflow_hide_variable_price_on_p
  * product page with no price now that the range is hidden.
  */
 add_filter('woocommerce_show_variation_price', '__return_true');
+
+/**
+ * Turn off the hover zoom on product images, keeping the pop-up (lightbox)
+ * and the gallery slider.
+ *
+ * The theme doesn't declare WooCommerce support, so WooCommerce adds zoom,
+ * lightbox and slider support on template_redirect (priority 10); this runs
+ * after it and takes zoom back out, so the zoom script isn't loaded.
+ *
+ * @return void
+ */
+function backflow_remove_gallery_zoom()
+{
+	remove_theme_support('wc-product-gallery-zoom');
+}
+
+add_action('template_redirect', 'backflow_remove_gallery_zoom', 20);
+
+/*
+ * The Product Image Gallery block turns zoom on while it renders (priority 10),
+ * so turn it back off after it.
+ */
+add_filter('woocommerce_single_product_zoom_enabled', '__return_false', 99);
