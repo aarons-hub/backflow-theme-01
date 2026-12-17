@@ -213,7 +213,8 @@
       },
       "core/button": {
         "border": {
-          "radius": "9999px"
+          "radius": "9999px",
+          "width": "0px"
         },
         "color": {
           "background": "var(--wp--preset--color--custom-secondary)",
