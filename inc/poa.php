@@ -134,26 +134,77 @@ function backflow_poa_empty_range($html, $product)
 
 add_filter('woocommerce_variable_empty_price_html', 'backflow_poa_empty_range', 10, 2);
 
+/*
+ * Enquiry link: Enquire about this goes to the Contact page, and pre-fills the
+ * Forminator enquiry form with the product and SKU.
+ *
+ * Requires: in Forminator form 3240, set the "Product" field to pre-populate
+ * from the query parameter `enquiry_item`, and (optionally) a SKU field from
+ * `enquiry_sku`. Do NOT use `product` as a parameter name: WordPress treats
+ * ?product= as a WooCommerce product lookup and the Contact page 404s.
+ */
+
+/** Contact page path and query parameter names: change here if needed. */
+const BACKFLOW_ENQUIRY_PAGE_PATH  = 'contact';
+const BACKFLOW_ENQUIRY_ITEM_PARAM = 'enquiry_item';
+const BACKFLOW_ENQUIRY_SKU_PARAM  = 'enquiry_sku';
+
 /**
- * Where Enquire about this goes: an email to the site's admin address, with the
- * variation's name and SKU as the subject, e.g.
- * "Enquiry: Ames 2000SS - 65mm, Table E (DCVAmes2000SS-065-TE)".
+ * Human-readable item label, e.g. "Ames 2000SS DCV Valve – 65mm, Table E".
  *
- * Change the address or the link with the backflow_poa_enquiry_url filter.
+ * Uses the parent product name plus the variation's attribute values, not the
+ * MYOB-synced description (which can be long or a discontinued notice).
  *
- * @param WC_Product_Variation $variation Variation.
+ * @param WC_Product $product Simple product or variation.
  * @return string
  */
-function backflow_poa_enquiry_url($variation)
+function backflow_enquiry_item_label(WC_Product $product): string
 {
-	$subject = sprintf(
-		/* translators: %s: product name, with its SKU in brackets when it has one */
-		__('Enquiry: %s', 'backflow'),
-		$variation->get_sku() ? $variation->get_name() . ' (' . $variation->get_sku() . ')' : $variation->get_name()
-	);
-	$url = 'mailto:' . get_option('admin_email') . '?subject=' . rawurlencode($subject);
+	if ($product->is_type('variation')) {
+		$parent = wc_get_product($product->get_parent_id());
+		$name   = $parent ? $parent->get_name() : $product->get_name();
 
-	return apply_filters('backflow_poa_enquiry_url', $url, $variation, $subject);
+		// "65mm, Table E": values only, no "Size:" labels, no HTML.
+		$attributes = wc_get_formatted_variation($product, true, false, false);
+
+		return $attributes ? sprintf('%s – %s', $name, $attributes) : $name;
+	}
+
+	return $product->get_name();
+}
+
+/**
+ * URL to the Contact page with the item and SKU pre-filled, e.g.
+ * https://backflowcentral.store/contact/?enquiry_item=Ames%202000SS%20DCV%20Valve%20%E2%80%93%2065mm%2C%20Table%20E&enquiry_sku=DCVAmes2000SS-065-TE
+ *
+ * @param WC_Product|int $product Product/variation object or ID.
+ * @return string Unescaped URL: run esc_url() when printing.
+ */
+function backflow_poa_enquiry_url($product): string
+{
+	if (!$product instanceof WC_Product) {
+		$product = wc_get_product($product);
+	}
+
+	$page = get_page_by_path(BACKFLOW_ENQUIRY_PAGE_PATH);
+	$base = $page ? get_permalink($page) : home_url('/' . BACKFLOW_ENQUIRY_PAGE_PATH . '/');
+
+	if (!$product) {
+		return $base;
+	}
+
+	$args = array(
+		BACKFLOW_ENQUIRY_ITEM_PARAM => backflow_enquiry_item_label($product),
+	);
+
+	$sku = $product->get_sku();
+	if ($sku) {
+		$args[BACKFLOW_ENQUIRY_SKU_PARAM] = $sku;
+	}
+
+	// add_query_arg() doesn't encode values; rawurlencode gives %20 for
+	// spaces, which Forminator reads cleanly.
+	return add_query_arg(array_map('rawurlencode', $args), $base);
 }
 
 /**
@@ -174,7 +225,7 @@ function backflow_poa_variation_data($data, $product, $variation)
 	$data['price_html'] = sprintf(
 		'<span class="price backflow-poa">%s</span><div class="wp-block-button backflow-poa__enquire"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
 		esc_html__('Price on application only', 'backflow'),
-		esc_url(backflow_poa_enquiry_url($variation), array('mailto', 'http', 'https')),
+		esc_url(backflow_poa_enquiry_url($variation)),
 		esc_html__('Enquire about this', 'backflow')
 	);
 	return $data;
