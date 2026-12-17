@@ -28,7 +28,7 @@ add_action('after_switch_theme', 'backflow_add_trade_role');
 
 /**
  * Whether the current visitor gets the trade discount: users with the
- * 'trade' or 'administrator' role.
+ * 'trade', 'customer' or 'administrator' role.
  *
  * Skipped in the dashboard (but not in AJAX) so staff don't get discounted
  * prices when creating or editing orders.
@@ -41,7 +41,7 @@ function backflow_is_trade_user()
 		return false;
 	}
 	$roles = (array) wp_get_current_user()->roles;
-	return in_array('trade', $roles, true) || in_array('administrator', $roles, true);
+	return (bool) array_intersect(array('trade', 'customer', 'administrator'), $roles);
 }
 
 /**
