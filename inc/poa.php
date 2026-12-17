@@ -1,13 +1,13 @@
 <?php
 
 /**
- * Price on application (POA) for variations.
+ * Price on application only (POA) for variations.
  *
- * A "Price on application" checkbox on each variation, saved as its own meta
+ * A "Price on application only" checkbox on each variation, saved as its own meta
  * so the MYOB sync, which only writes prices, never clears it. The variation
  * keeps its real price behind the scenes, ready to sell if POA is turned off.
  *
- * When a POA variation is chosen, logged-in shoppers see "Price on application"
+ * When a POA variation is chosen, logged-in shoppers see "Price on application only"
  * in place of the price and an Enquire about this button in place of the quantity and
  * Add to cart.
  * POA variations can't be bought and are left out of "From $X" price ranges.
@@ -24,7 +24,7 @@
 const BACKFLOW_POA_KEY = '_backflow_poa';
 
 /**
- * Whether a variation is price on application.
+ * Whether a variation is Price on application only.
  *
  * @param WC_Product $variation Variation.
  * @return bool
@@ -50,8 +50,8 @@ function backflow_poa_checkbox($loop, $variation_data, $variation)
 {
 	$is_poa = backflow_is_poa(wc_get_product($variation->ID));
 	?>
-	<label class="tips" data-tip="<?php esc_attr_e('Show "Price on application" and an Enquire about this button instead of the price and Add to cart. The price is kept for when this is turned off.', 'backflow'); ?>">
-		<?php esc_html_e('Price on application', 'backflow'); ?>
+	<label class="tips" data-tip="<?php esc_attr_e('Show "Price on application only" and an Enquire about this button instead of the price and Add to cart. The price is kept for when this is turned off.', 'backflow'); ?>">
+		<?php esc_html_e('Price on application only', 'backflow'); ?>
 		<input type="checkbox" class="checkbox" name="backflow_poa[<?php echo esc_attr($loop); ?>]" value="yes" <?php checked($is_poa); ?> />
 	</label>
 	<?php
@@ -157,7 +157,7 @@ function backflow_poa_enquiry_url($variation)
 }
 
 /**
- * For logged-in shoppers, a POA variation shows "Price on application" and an
+ * For logged-in shoppers, a POA variation shows "Price on application only" and an
  * Enquire about this button in place of its price. The quantity and Add to cart are hidden by
  * the style in backflow_poa_style().
  *
@@ -173,7 +173,7 @@ function backflow_poa_variation_data($data, $product, $variation)
 	}
 	$data['price_html'] = sprintf(
 		'<span class="price backflow-poa">%s</span><div class="wp-block-button backflow-poa__enquire"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
-		esc_html__('Price on application', 'backflow'),
+		esc_html__('Price on application only', 'backflow'),
 		esc_url(backflow_poa_enquiry_url($variation), array('mailto', 'http', 'https')),
 		esc_html__('Enquire about this', 'backflow')
 	);
