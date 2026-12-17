@@ -1,12 +1,13 @@
 <?php
 
 /**
- * Variable products: show the chosen variation's SKU after the product meta.
+ * Variable products: show the chosen variation's SKU between its description
+ * and its price, above Add to cart.
  *
  * WooCommerce's SKU block shows the product's own SKU and doesn't change when
- * a size is picked, so it can stay blank. This adds a hidden line after the
- * product meta block, which the script fills in when a full combination is
- * picked and hides again when the selection is cleared.
+ * a size is picked. Each variation's description is sent with its data and
+ * shown when a full combination is picked, so the SKU is added to the end of
+ * it and appears and disappears with the rest of the variation's details.
  *
  * Loaded from functions.php only when WooCommerce is active.
  *
@@ -14,46 +15,25 @@
  */
 
 /**
- * Add the hidden SKU line after the product meta block on variable products.
+ * Add the SKU after the variation's description.
  *
- * @param string $block_content Block HTML.
- * @return string
+ * @param array                $data      Variation data.
+ * @param WC_Product           $product   Parent product.
+ * @param WC_Product_Variation $variation Variation.
+ * @return array
  */
-function backflow_variation_sku_placeholder($block_content)
+function backflow_variation_sku($data, $product, $variation)
 {
-	if (!is_product()) {
-		return $block_content;
+	$sku = $variation->get_sku(); // Falls back to the product's SKU.
+	if ('' === $sku) {
+		return $data;
 	}
-	$product = wc_get_product(get_the_ID());
-	if (!$product || !$product->is_type('variable')) {
-		return $block_content;
-	}
-	return $block_content . sprintf(
-		'<p class="variation-sku" hidden>%s <span class="sku"></span></p>',
-		esc_html__('SKU:', 'backflow')
+	$data['variation_description'] .= sprintf(
+		'<p class="variation-sku">%s <span class="sku">%s</span></p>',
+		esc_html__('SKU:', 'backflow'),
+		esc_html($sku)
 	);
+	return $data;
 }
 
-add_filter('render_block_woocommerce/product-meta', 'backflow_variation_sku_placeholder');
-
-/**
- * The script, on product pages.
- *
- * @return void
- */
-function backflow_variation_sku_script()
-{
-	if (!is_product()) {
-		return;
-	}
-	$file = '/js/variation-sku.js';
-	wp_enqueue_script(
-		'backflow-variation-sku',
-		get_stylesheet_directory_uri() . $file,
-		array('jquery'),
-		filemtime(get_stylesheet_directory() . $file),
-		true
-	);
-}
-
-add_action('wp_enqueue_scripts', 'backflow_variation_sku_script');
+add_filter('woocommerce_available_variation', 'backflow_variation_sku', 10, 3);
