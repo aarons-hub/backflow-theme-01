@@ -347,9 +347,27 @@
         }
       },
       "button": {
+        "border": {
+          "radius": "9999px",
+          "width": "0px"
+        },
         "color": {
           "background": "var(--wp--preset--color--custom-secondary)",
           "text": "var(--wp--preset--color--white)"
+        },
+        "spacing": {
+          "padding": {
+            "top": ".75rem",
+            "bottom": ".75rem",
+            "left": "2rem",
+            "right": "2rem"
+          }
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--manrope)",
+          "fontSize": "var(--wp--preset--font-size--small)",
+          "fontWeight": "600",
+          "letterSpacing": "0rem"
         }
       }
     },
