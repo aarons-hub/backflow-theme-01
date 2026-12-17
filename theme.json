@@ -212,6 +212,11 @@
         }
       },
       "core/button": {
+        ":focus": {
+          "border": {
+            "width": "0px"
+          }
+        },
         "border": {
           "radius": "9999px",
           "width": "0px"
