@@ -271,3 +271,29 @@ function backflow_upsells_heading($heading)
 }
 
 add_filter('woocommerce_product_upsells_products_heading', 'backflow_upsells_heading');
+
+/**
+ * Hide a variable product's price range on its own product page, where the
+ * chosen variation's price shows above Add to cart. Shop, category and filter
+ * cards keep the range, and so do other products' cards on the product page
+ * (up-sells, related products).
+ *
+ * Also applies to the Product Price block, which uses the same price HTML.
+ *
+ * @param string     $price   Price HTML.
+ * @param WC_Product $product Variable product.
+ * @return string
+ */
+function backflow_hide_variable_price_on_product_page($price, $product)
+{
+	return is_product() && get_queried_object_id() === $product->get_id() ? '' : $price;
+}
+
+add_filter('woocommerce_variable_price_html', 'backflow_hide_variable_price_on_product_page', 10, 2);
+
+/*
+ * Always show the chosen variation's price above Add to cart. WooCommerce
+ * skips it when every variation has the same price, which would leave the
+ * product page with no price now that the range is hidden.
+ */
+add_filter('woocommerce_show_variation_price', '__return_true');
