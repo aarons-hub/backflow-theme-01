@@ -217,6 +217,12 @@
             "width": "0px"
           }
         },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--custom-secondary-80)",
+            "text": "var(--wp--preset--color--white)"
+          }
+        },
         "border": {
           "radius": "9999px",
           "width": "0px"
@@ -347,6 +353,12 @@
         }
       },
       "button": {
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--custom-secondary-80)",
+            "text": "var(--wp--preset--color--white)"
+          }
+        },
         "border": {
           "radius": "9999px",
           "width": "0px"
