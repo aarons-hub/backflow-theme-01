@@ -7,8 +7,9 @@
  * so the MYOB sync, which only writes prices, never clears it. The variation
  * keeps its real price behind the scenes, ready to sell if POA is turned off.
  *
- * When a POA variation is chosen, logged-in shoppers see "POA" in place of the
- * price and an Enquire now button in place of the quantity and Add to cart.
+ * When a POA variation is chosen, logged-in shoppers see "Price on application"
+ * in place of the price and an Enquire now button in place of the quantity and
+ * Add to cart.
  * POA variations can't be bought and are left out of "From $X" price ranges.
  * Logged-out visitors are unchanged: they get the "Login for pricing" button.
  *
@@ -49,7 +50,7 @@ function backflow_poa_checkbox($loop, $variation_data, $variation)
 {
 	$is_poa = backflow_is_poa(wc_get_product($variation->ID));
 	?>
-	<label class="tips" data-tip="<?php esc_attr_e('Show "POA" and an Enquire now button instead of the price and Add to cart. The price is kept for when this is turned off.', 'backflow'); ?>">
+	<label class="tips" data-tip="<?php esc_attr_e('Show "Price on application" and an Enquire now button instead of the price and Add to cart. The price is kept for when this is turned off.', 'backflow'); ?>">
 		<?php esc_html_e('Price on application', 'backflow'); ?>
 		<input type="checkbox" class="checkbox" name="backflow_poa[<?php echo esc_attr($loop); ?>]" value="yes" <?php checked($is_poa); ?> />
 	</label>
@@ -156,8 +157,8 @@ function backflow_poa_enquiry_url($variation)
 }
 
 /**
- * For logged-in shoppers, a POA variation shows "POA" and an Enquire now
- * button in place of its price. The quantity and Add to cart are hidden by
+ * For logged-in shoppers, a POA variation shows "Price on application" and an
+ * Enquire now button in place of its price. The quantity and Add to cart are hidden by
  * the style in backflow_poa_style().
  *
  * @param array                $data      Variation data.
@@ -172,7 +173,7 @@ function backflow_poa_variation_data($data, $product, $variation)
 	}
 	$data['price_html'] = sprintf(
 		'<span class="price backflow-poa">%s</span><div class="wp-block-button backflow-poa__enquire"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
-		esc_html__('POA', 'backflow'),
+		esc_html__('Price on application', 'backflow'),
 		esc_url(backflow_poa_enquiry_url($variation), array('mailto', 'http', 'https')),
 		esc_html__('Enquire now', 'backflow')
 	);
