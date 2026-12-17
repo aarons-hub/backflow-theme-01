@@ -212,6 +212,9 @@
         }
       },
       "core/button": {
+        "border": {
+          "radius": "9999px"
+        },
         "color": {
           "background": "var(--wp--preset--color--custom-secondary)",
           "text": "var(--wp--preset--color--white)"
