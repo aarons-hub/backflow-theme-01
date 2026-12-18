@@ -322,3 +322,22 @@ add_action('template_redirect', 'backflow_remove_gallery_zoom', 20);
  * so turn it back off after it.
  */
 add_filter('woocommerce_single_product_zoom_enabled', '__return_false', 99);
+
+/**
+ * Add an empty left column inside the Product Details block, as its first
+ * child: <div class="wp-block-column custom-left"></div>.
+ *
+ * @param string $block_content Block HTML.
+ * @return string
+ */
+function backflow_product_details_left_column($block_content)
+{
+	return preg_replace(
+		'/^(\s*<div\b[^>]*>)/',
+		'$1<div class="wp-block-column custom-left"></div>',
+		$block_content,
+		1
+	);
+}
+
+add_filter('render_block_woocommerce/product-details', 'backflow_product_details_left_column');
