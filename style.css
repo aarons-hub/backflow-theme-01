@@ -13,7 +13,7 @@ Text Domain: backflow
     width: 100%;
   }
 }
-.wp-block-woocommerce-product-details div {
+.wp-block-woocommerce-product-details > div {
   border: 1px solid blue;
   width: 100%;
 }
