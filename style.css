@@ -12,10 +12,10 @@ Text Domain: backflow
     max-width: 552px;
     width: 100%;
   }
-  > div {
-    border: 1px solid blue;
-    width: 100%;
-  }
+}
+.wp-block-woocommerce-product-details div {
+  border: 1px solid blue;
+  width: 100%;
 }
 
 .wc-block-components-product-price {
