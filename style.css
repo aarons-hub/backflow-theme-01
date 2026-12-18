@@ -12,3 +12,7 @@ Text Domain: backflow
     max-width: 552px;
   }
 }
+
+.wc-block-components-product-price {
+  border: 1px solid blue;
+}
