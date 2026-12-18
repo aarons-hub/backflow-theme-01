@@ -10,6 +10,7 @@ Text Domain: backflow
   display: flex;
   .wp-block-column.custom-left {
     max-width: 552px;
+    width: 100%;
   }
 }
 
