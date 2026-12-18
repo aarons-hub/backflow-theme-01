@@ -9,6 +9,6 @@ Text Domain: backflow
 .wp-block-woocommerce-product-details {
   display: flex;
   .wp-block-column.custom-left {
-    border: 1px solid blue;
+    max-width: 552px;
   }
 }
