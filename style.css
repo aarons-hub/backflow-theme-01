@@ -6,11 +6,9 @@ Template: ipsum
 Text Domain: backflow
 */
 
-body {
-  border: 2px solid black !important;
-}
-
-.wp-child-theme-backflow-theme-01 .wp-block-woocommerce-product-details {
-  /* max-width: 1088px;
-  margin-right: 0 !important; */
+.wp-block-woocommerce-product-details {
+  display: flex;
+  .wp-block-column.custom-left {
+    border: 1px solid blue;
+  }
 }
