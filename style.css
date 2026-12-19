@@ -86,3 +86,7 @@ Text Domain: backflow
 .woocommerce table.shop_attributes td p {
   padding: 8px;
 }
+
+.wc-block-product-gallery-large-image__wrapper {
+  transition: all 10s;
+}
