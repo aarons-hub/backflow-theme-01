@@ -138,6 +138,44 @@ add_filter('woocommerce_is_purchasable', 'backflow_guest_purchasable', 99);
 add_filter('woocommerce_variation_is_purchasable', 'backflow_guest_purchasable', 99);
 
 /**
+ * Let logged-out visitors see the options of the product they're viewing.
+ *
+ * The "Add to Cart + Options (Beta)" block hides the options and says "Out of
+ * stock" when nothing can be bought, so while the product page is being
+ * displayed, the viewed product counts as purchasable.
+ *
+ * Nothing can be bought this way: add-to-cart requests are handled before this
+ * runs (wp_loaded, and template_redirect at 0 for wc-ajax) or don't run it at
+ * all (Store API), so they still use backflow_guest_purchasable().
+ *
+ * @return void
+ */
+function backflow_guest_show_options()
+{
+	if (is_user_logged_in() || !is_product()) {
+		return;
+	}
+	add_filter('woocommerce_is_purchasable', 'backflow_guest_viewed_purchasable', 100, 2);
+	add_filter('woocommerce_variation_is_purchasable', 'backflow_guest_viewed_purchasable', 100, 2);
+}
+
+add_action('template_redirect', 'backflow_guest_show_options', 100);
+
+/**
+ * Count the viewed product and its variations as purchasable. Other products
+ * on the page (up-sells, related) are unchanged.
+ *
+ * @param bool       $purchasable Whether the product can be bought.
+ * @param WC_Product $product     Product or variation.
+ * @return bool
+ */
+function backflow_guest_viewed_purchasable($purchasable, $product)
+{
+	$viewed = get_queried_object_id();
+	return $product->get_id() === $viewed || $product->get_parent_id() === $viewed ? true : $purchasable;
+}
+
+/**
  * Product list buttons say "Login for pricing" for logged-out visitors.
  *
  * @param string $text Button text.
@@ -183,9 +221,9 @@ function backflow_login_button()
  * Variable products keep their form so a size can still be chosen (and its
  * documents shown); see backflow_guest_variation_button().
  *
- * The newer "Add to Cart + Options (Beta)" block is always swapped, variable
- * products included: it hides the size options and says "Out of stock" when
- * nothing can be bought, which is always the case for logged-out visitors.
+ * Covers both the "Add to Cart with Options" block and the newer "Add to Cart
+ * + Options (Beta)" block; for the latter's button on variable products, see
+ * backflow_guest_options_button().
  *
  * @param string $content Block HTML.
  * @param array  $block   Block data.
@@ -193,13 +231,8 @@ function backflow_login_button()
  */
 function backflow_guest_add_to_cart_form($content, $block)
 {
-	if (is_user_logged_in()) {
-		return $content;
-	}
-	if ('woocommerce/add-to-cart-with-options' === $block['blockName']) {
-		return backflow_login_button();
-	}
-	if ('woocommerce/add-to-cart-form' !== $block['blockName']) {
+	$forms = array('woocommerce/add-to-cart-form', 'woocommerce/add-to-cart-with-options');
+	if (is_user_logged_in() || !in_array($block['blockName'], $forms, true)) {
 		return $content;
 	}
 	$product = wc_get_product(get_the_ID());
@@ -210,6 +243,38 @@ function backflow_guest_add_to_cart_form($content, $block)
 }
 
 add_filter('render_block', 'backflow_guest_add_to_cart_form', 10, 2);
+
+/**
+ * "Add to Cart + Options (Beta)" block: logged-out visitors get the login
+ * button in place of its Add to cart button.
+ *
+ * @param string   $content  Block HTML.
+ * @param array    $block    Unused.
+ * @param WP_Block $instance Block instance.
+ * @return string
+ */
+function backflow_guest_options_button($content, $block, $instance)
+{
+	if (is_user_logged_in() || '' === trim($content) || empty($instance->context['woocommerce/isDescendantOfAddToCartWithOptions'])) {
+		return $content;
+	}
+	return backflow_login_button();
+}
+
+add_filter('render_block_woocommerce/product-button', 'backflow_guest_options_button', 10, 3);
+
+/**
+ * "Add to Cart + Options (Beta)" block: no quantity for logged-out visitors.
+ *
+ * @param string $content Block HTML.
+ * @return string
+ */
+function backflow_guest_options_quantity($content)
+{
+	return is_user_logged_in() ? $content : '';
+}
+
+add_filter('render_block_woocommerce/add-to-cart-with-options-quantity-selector', 'backflow_guest_options_quantity');
 
 /**
  * Variable products: logged-out visitors get the login button in place of
@@ -231,10 +296,16 @@ add_action('wp', 'backflow_guest_variation_button');
 /**
  * Echo the login button (for use as an action).
  *
+ * Only inside the classic form: the "Add to Cart + Options (Beta)" block also
+ * runs woocommerce_single_variation, and has its own login button.
+ *
  * @return void
  */
 function backflow_echo_login_button()
 {
+	if (!doing_action('woocommerce_variable_add_to_cart')) {
+		return;
+	}
 	echo backflow_login_button(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in backflow_login_button().
 }
 
