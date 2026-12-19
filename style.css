@@ -112,17 +112,13 @@ Text Domain: backflow
     visibility 0s linear 0.4s; /* hide only after the fade ends */
 }
 
-.woocommerce div.product .woocommerce-tabs ul.tabs li a {
-  display: inline-block;
-  padding-left: 0 !important;
-  font-weight: 400;
-}
 .woocommerce-tabs.wc-tabs-wrapper {
   ul.tabs.wc-tabs {
     margin-bottom: 0;
-    li#tab-title-additional_information {
+    li#tab-title-additional_information.additional_information_tab {
       margin-bottom: 0;
-      border: none;
+      a {
+      }
     }
   }
 }
