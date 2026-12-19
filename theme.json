@@ -133,6 +133,50 @@
       "contentSize": "1440px",
       "wideSize": "1440px"
     },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "name": "2X-Small",
+          "size": "8px",
+          "slug": "20"
+        },
+        {
+          "name": "12px",
+          "size": "12px",
+          "slug": "25"
+        },
+        {
+          "name": "X-Small",
+          "size": "16px",
+          "slug": "30"
+        },
+        {
+          "name": "Small",
+          "size": "clamp(24px, 2.33vw, 32px)",
+          "slug": "40"
+        },
+        {
+          "name": "Regular",
+          "size": "clamp(32px, 3.49vw, 48px)",
+          "slug": "50"
+        },
+        {
+          "name": "Large",
+          "size": "clamp(48px, 4.65vw, 64px)",
+          "slug": "60"
+        },
+        {
+          "name": "X-Large",
+          "size": "clamp(64px, 6.98vw, 96px)",
+          "slug": "70"
+        },
+        {
+          "name": "2X-Large",
+          "size": "clamp(96px, 9.31vw, 128px)",
+          "slug": "80"
+        }
+      ]
+    },
     "typography": {
       "defaultFontSizes": false,
       "fluid": true,
