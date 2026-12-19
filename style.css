@@ -25,3 +25,9 @@ Text Domain: backflow
   flex: 1;
   min-width: 0;
 }
+
+.woocommerce div.product form.cart .reset_variations {
+  background-color: #eee;
+  padding: 10px 20px;
+  border-radius: 9999px;
+}
