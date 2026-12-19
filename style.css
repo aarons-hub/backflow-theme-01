@@ -67,5 +67,5 @@ Text Domain: backflow
 }
 
 .wc-block-product-filter-chips__item {
-  padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+  padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
 }
