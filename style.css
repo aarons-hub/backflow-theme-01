@@ -32,9 +32,10 @@ Text Domain: backflow
   background-color: var(--wp--preset--color--custom-secondary);
   color: var(--wp--preset--color--white);
   text-decoration: none;
-}
-.woocommerce div.product form.cart .reset_variations:hover {
-  background-color: var(--wp--preset--color--custom-secondary-80);
+
+  &:hover {
+    background-color: var(--wp--preset--color--custom-secondary-80);
+  }
 }
 
 .woocommerce a.button.disabled,
