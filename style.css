@@ -135,3 +135,17 @@ Text Domain: backflow
     }
   }
 }
+
+/* Mega menu: use the text colour chosen in the editor. */
+.wp-block-theme-blocks-mega-menu .custom-mega-menu-wrapper ul.wp-block-navigation.mega-menu-items .mega-menu-item {
+  & .mega-menu-button,
+  & a.theme-mega-menu-link,
+  & .mega-menu-button .wp-block-navigation-item__label,
+  & a.theme-mega-menu-link .wp-block-navigation-item__label {
+    color: inherit;
+  }
+
+  & .mega-menu-button .mega-menu-icon svg path {
+    stroke: currentColor;
+  }
+}
