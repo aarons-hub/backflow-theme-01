@@ -6,18 +6,6 @@ Template: ipsum
 Text Domain: backflow
 */
 
-/* .wp-block-woocommerce-product-details {
-  display: flex;
-  .wp-block-column.custom-left {
-    max-width: 552px;
-    width: 100%;
-  }
-}
-.wp-block-woocommerce-product-details > div {
-  border: 1px solid blue;
-  width: 100%;
-} */
-
 .wc-block-components-product-price {
   border: 1px solid blue;
 }
@@ -28,11 +16,11 @@ Text Domain: backflow
 
 .wp-block-woocommerce-product-details {
   display: flex;
+  gap: var(--wp--preset--spacing--40);
 }
 .wp-block-woocommerce-product-details > .custom-left {
-  flex: 0 0 33.33%;
+  flex: 0 0 512px;
 }
-
 .wp-block-woocommerce-product-details > .custom-left + div {
   flex: 1;
   min-width: 0;
