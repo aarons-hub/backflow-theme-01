@@ -27,7 +27,7 @@ Text Domain: backflow
 }
 
 .woocommerce div.product form.cart .reset_variations {
-  padding: 10px 11px;
+  padding: 0.625rem 0.6875rem;
   border-radius: 9999px;
   background-color: var(--wp--preset--color--custom-secondary);
   color: var(--wp--preset--color--white);
@@ -60,20 +60,20 @@ Text Domain: backflow
 
 .backflow-docs__link.is-pdf {
   position: relative;
-  padding-left: 40px;
+  padding-left: 2.5rem;
 
   &::before {
     /* Font Awesome: file-arrow-down. */
     content: "\f56d";
     font-family: "Font Awesome 7 Free";
     font-weight: 900;
-    font-size: 20px;
-    line-height: 32px;
+    font-size: 1.25rem;
+    line-height: 2rem;
     text-align: center;
     position: absolute;
     top: 0;
     left: 0;
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
   }
 }
