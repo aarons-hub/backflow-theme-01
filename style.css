@@ -113,6 +113,15 @@ Text Domain: backflow
 }
 
 .woocommerce-tabs.wc-tabs-wrapper {
+  ul.tabs.wc-tabs {
+    margin-bottom: 0 !important;
+    li#tab-title-additional_information {
+      margin-bottom: 0;
+      a {
+        margin-left: 0;
+      }
+    }
+  }
   #tab-additional_information {
     table.woocommerce-product-attributes.shop_attributes {
       tbody {
@@ -122,12 +131,6 @@ Text Domain: backflow
           }
         }
       }
-    }
-  }
-  ul.tabs.wc-tabs {
-    margin-bottom: 0 !important;
-    li#tab-title-additional_information.additional_information_tab {
-      margin-bottom: 0;
     }
   }
 }
