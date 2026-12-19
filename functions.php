@@ -7,10 +7,8 @@
  */
 
 // Theme styles and scripts.
-require_once get_stylesheet_directory() . '/inc/enqueue.php';
-
-// Block patterns: only the theme's own.
-// require_once get_stylesheet_directory() . '/inc/disable-patterns.php';
+require_once get_stylesheet_directory() . '/inc/enqueue-theme-css.php';
+require_once get_stylesheet_directory() . '/inc/enqueue-theme-fonts.php';
 
 // WooCommerce customisations.
 if (class_exists('WooCommerce')) {
