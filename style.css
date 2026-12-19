@@ -65,3 +65,7 @@ Text Domain: backflow
     height: 2rem;
   }
 }
+
+.wc-block-product-filter-chips__item {
+  padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+}
