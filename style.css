@@ -6,10 +6,6 @@ Template: ipsum
 Text Domain: backflow
 */
 
-.wc-block-components-product-price {
-  border: 1px solid blue;
-}
-
 .woocommerce table.shop_attributes th {
   text-align: left;
 }
