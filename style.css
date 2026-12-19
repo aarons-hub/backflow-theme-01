@@ -118,8 +118,11 @@ Text Domain: backflow
   font-weight: 400;
 }
 .woocommerce-tabs.wc-tabs-wrapper {
-  #tab-title-additional_information {
+  ul.tabs.wc-tabs {
     margin-bottom: 0;
-    border: none;
+    li#tab-title-additional_information {
+      margin-bottom: 0;
+      border: none;
+    }
   }
 }
