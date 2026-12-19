@@ -65,3 +65,24 @@ Text Domain: backflow
 .wc-block-product-filter-chips__item {
   padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
 }
+
+.woocommerce table.shop_attributes {
+  border-top: 1px solid var(--wp--preset--color--custom-grey-five);
+  border-collapse: collapse;
+}
+.woocommerce table.shop_attributes th {
+  border-bottom: 1px solid var(--wp--preset--color--custom-grey-five);
+  border-right: 1px solid var(--wp--preset--color--custom-grey-five);
+  border-left: 1px solid var(--wp--preset--color--custom-grey-five);
+}
+.woocommerce table.shop_attributes td {
+  border-bottom: 1px solid var(--wp--preset--color--custom-grey-five);
+  border-right: 1px solid var(--wp--preset--color--custom-grey-five);
+}
+.woocommerce table.shop_attributes tr:nth-child(2n) td,
+.woocommerce table.shop_attributes tr:nth-child(2n) th {
+  background: none;
+}
+.woocommerce table.shop_attributes td p {
+  padding: 8px;
+}
