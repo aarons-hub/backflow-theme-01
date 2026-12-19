@@ -183,13 +183,23 @@ function backflow_login_button()
  * Variable products keep their form so a size can still be chosen (and its
  * documents shown); see backflow_guest_variation_button().
  *
+ * The newer "Add to Cart + Options (Beta)" block is always swapped, variable
+ * products included: it hides the size options and says "Out of stock" when
+ * nothing can be bought, which is always the case for logged-out visitors.
+ *
  * @param string $content Block HTML.
  * @param array  $block   Block data.
  * @return string
  */
 function backflow_guest_add_to_cart_form($content, $block)
 {
-	if (is_user_logged_in() || 'woocommerce/add-to-cart-form' !== $block['blockName']) {
+	if (is_user_logged_in()) {
+		return $content;
+	}
+	if ('woocommerce/add-to-cart-with-options' === $block['blockName']) {
+		return backflow_login_button();
+	}
+	if ('woocommerce/add-to-cart-form' !== $block['blockName']) {
 		return $content;
 	}
 	$product = wc_get_product(get_the_ID());
