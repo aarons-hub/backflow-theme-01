@@ -54,7 +54,6 @@ Text Domain: backflow
 }
 
 .backflow-docs__link.is-pdf {
-  border: 1px solid blue;
   position: relative;
   padding-left: 40px;
 
@@ -71,6 +70,5 @@ Text Domain: backflow
     left: 0;
     width: 32px;
     height: 32px;
-    border: 1px solid black;
   }
 }
