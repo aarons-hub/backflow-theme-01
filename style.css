@@ -26,6 +26,9 @@ Text Domain: backflow
   text-align: left;
 }
 
+.wp-block-woocommerce-product-details {
+  display: flex;
+}
 .wp-block-woocommerce-product-details > .custom-left {
   flex: 0 0 33.33%;
 }
