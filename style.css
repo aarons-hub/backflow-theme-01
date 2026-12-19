@@ -55,12 +55,15 @@ Text Domain: backflow
 .backflow-docs__link.is-pdf {
   border: 1px solid blue;
   position: relative;
-  ::before {
+  padding-left: 40px;
+
+  &::before {
     content: "";
     position: absolute;
+    top: 0;
+    left: 0;
     width: 32px;
     height: 32px;
-    display: inline-block;
     border: 1px solid black;
   }
 }
