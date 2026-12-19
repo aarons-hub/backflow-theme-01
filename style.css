@@ -30,4 +30,24 @@ Text Domain: backflow
   padding: 10px 11px;
   border-radius: 9999px;
   background-color: var(--wp--preset--color--custom-secondary);
+  color: var(--wp--preset--color--white);
+  text-decoration: none;
+}
+.woocommerce div.product form.cart .reset_variations:hover {
+  background-color: var(--wp--preset--color--custom-secondary-80);
+}
+
+.woocommerce a.button.disabled,
+.woocommerce a.button.disabled:hover,
+.woocommerce a.button:disabled,
+.woocommerce a.button:disabled:hover,
+.woocommerce a.button:disabled[disabled],
+.woocommerce a.button:disabled[disabled]:hover,
+.woocommerce button.button.disabled,
+.woocommerce button.button.disabled:hover,
+.woocommerce button.button:disabled,
+.woocommerce button.button:disabled:hover,
+.woocommerce button.button:disabled[disabled],
+.woocommerce button.button:disabled[disabled]:hover {
+  opacity: 0.1;
 }
