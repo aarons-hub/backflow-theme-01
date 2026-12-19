@@ -210,7 +210,7 @@ add_filter('woocommerce_product_add_to_cart_url', 'backflow_guest_button_url', 9
 function backflow_login_button()
 {
 	return sprintf(
-		'<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
+		'<div class="wp-block-button backflow-login"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
 		esc_url(backflow_login_url()),
 		esc_html__('Login for pricing', 'backflow')
 	);

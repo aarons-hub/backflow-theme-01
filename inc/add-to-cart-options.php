@@ -43,22 +43,21 @@ function backflow_price_block_updates($product)
 }
 
 /**
- * What js/add-to-cart-options.js needs for each variation: its documents, and
- * for logged-in shoppers its enquiry link (POA) or its price, when the Product
- * Price block won't show it.
+ * What js/add-to-cart-options.js needs for each variation: its documents, its
+ * enquiry link if it's POA, and for logged-in shoppers its price, when the
+ * Product Price block won't show it.
  *
  * @param WC_Product_Variable $product Variable product.
  * @return array Variation ID => data.
  */
 function backflow_options_data($product)
 {
-	$logged_in  = is_user_logged_in();
-	$send_price = $logged_in && !backflow_price_block_updates($product);
+	$send_price = is_user_logged_in() && !backflow_price_block_updates($product);
 	$data       = array();
 
 	foreach ($product->get_available_variations('objects') as $variation) {
 		$item = array('docs' => backflow_docs_html($variation));
-		if ($logged_in && backflow_is_poa($variation)) {
+		if (backflow_is_poa($variation)) {
 			$item['enquiry'] = backflow_poa_enquiry_url($variation);
 		} elseif ($send_price) {
 			$item['price'] = $variation->get_price_html();
@@ -194,7 +193,7 @@ function backflow_poa_viewed_purchasable($purchasable, $variation)
 }
 
 /**
- * Hide the quantity and Add to cart while a POA variation is chosen.
+ * Hide the quantity and Add to cart (or login button) while a POA variation is chosen.
  *
  * @return void
  */
@@ -206,6 +205,7 @@ function backflow_options_style()
 	wp_add_inline_style(
 		'backflow-style',
 		'.backflow-options.is-poa .wc-block-components-product-button,'
+			. '.backflow-options.is-poa .backflow-login,'
 			. '.backflow-options.is-poa .wc-block-add-to-cart-with-options__quantity-selector,'
 			. '.backflow-options__poa[hidden]{display:none!important}'
 	);

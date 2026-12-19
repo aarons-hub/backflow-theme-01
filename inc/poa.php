@@ -7,11 +7,10 @@
  * so the MYOB sync, which only writes prices, never clears it. The variation
  * keeps its real price behind the scenes, ready to sell if POA is turned off.
  *
- * When a POA variation is chosen, logged-in shoppers see "Price on application only"
- * in place of the price and an Enquire about this button in place of the quantity and
- * Add to cart.
+ * When a POA variation is chosen, shoppers see "Price on application only" in
+ * place of the price and an Enquire about this button in place of the quantity
+ * and Add to cart, or of the "Login for pricing" button when logged out.
  * POA variations can't be bought and are left out of "From $X" price ranges.
- * Logged-out visitors are unchanged: they get the "Login for pricing" button.
  *
  * Loaded from functions.php only when WooCommerce is active.
  *
@@ -208,7 +207,7 @@ function backflow_poa_enquiry_url($product): string
 }
 
 /**
- * For logged-in shoppers, a POA variation shows "Price on application only" and an
+ * A POA variation shows "Price on application only" and an
  * Enquire about this button in place of its price. The quantity and Add to cart are hidden by
  * the style in backflow_poa_style().
  *
@@ -219,7 +218,7 @@ function backflow_poa_enquiry_url($product): string
  */
 function backflow_poa_variation_data($data, $product, $variation)
 {
-	if (!is_user_logged_in() || !backflow_is_poa($variation)) {
+	if (!backflow_is_poa($variation)) {
 		return $data;
 	}
 	$data['price_html'] = sprintf(
@@ -234,7 +233,7 @@ function backflow_poa_variation_data($data, $product, $variation)
 add_filter('woocommerce_available_variation', 'backflow_poa_variation_data', 10, 3);
 
 /**
- * Hide the quantity and Add to cart while a POA variation is chosen.
+ * Hide the quantity and Add to cart (or login button) while a POA variation is chosen.
  *
  * @return void
  */
@@ -245,7 +244,7 @@ function backflow_poa_style()
 	}
 	wp_add_inline_style(
 		'backflow-style',
-		'.single_variation_wrap:has(.backflow-poa) .woocommerce-variation-add-to-cart{display:none}'
+		'.single_variation_wrap:has(.backflow-poa) :is(.woocommerce-variation-add-to-cart,.backflow-login){display:none}'
 			. '.backflow-poa__enquire{margin-top:1rem}'
 	);
 }
