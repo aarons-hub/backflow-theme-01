@@ -117,8 +117,9 @@ Text Domain: backflow
     margin-bottom: 0 !important;
     li#tab-title-additional_information {
       margin-bottom: 0;
+      border: none;
       a {
-        margin-left: 0;
+        padding-left: 0;
       }
     }
   }
