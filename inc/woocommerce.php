@@ -159,7 +159,8 @@ function backflow_guest_show_options()
 	add_filter('woocommerce_variation_is_purchasable', 'backflow_guest_viewed_purchasable', 100, 2);
 }
 
-add_action('template_redirect', 'backflow_guest_show_options', 100);
+// Before WooCommerce loads the page's product data (template_redirect at 10).
+add_action('template_redirect', 'backflow_guest_show_options', 5);
 
 /**
  * Count the viewed product and its variations as purchasable. Other products
