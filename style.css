@@ -87,6 +87,27 @@ Text Domain: backflow
   padding: 8px;
 }
 
-.wc-block-product-gallery-large-image__wrapper {
-  transition: all 10s;
+/* Crossfade product gallery images instead of display:none swaps */
+.wc-block-product-gallery-large-image__container {
+  position: relative;
+}
+.wc-block-product-gallery-large-image__container
+  > .wc-block-product-gallery-large-image__wrapper {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s linear 0s;
+}
+.wc-block-product-gallery-large-image__container
+  > .wc-block-product-gallery-large-image__wrapper[hidden] {
+  display: flex; /* override the browser's display:none for [hidden] */
+  position: absolute; /* lay hidden slides over the visible one */
+  inset: 0;
+  opacity: 0;
+  visibility: hidden; /* keeps hidden slides out of screen readers and tab order */
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s linear 0.4s; /* hide only after the fade ends */
 }
