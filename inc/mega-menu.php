@@ -11,8 +11,9 @@
  */
 function backflow_register_mega_menu_block()
 {
-	register_block_type(get_stylesheet_directory() . '/build/mega-menu');
+    register_block_type(get_stylesheet_directory() . '/build/mega-menu');
 }
+
 add_action('init', 'backflow_register_mega_menu_block');
 
 // Register Mega menu custom post type
