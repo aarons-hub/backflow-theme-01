@@ -52,6 +52,11 @@ Text Domain: backflow
 .woocommerce button.button:disabled[disabled]:hover {
   opacity: 0.1;
 }
+:where(.wc-block-add-to-cart-with-options.is-invalid)
+  .wp-block-woocommerce-product-button
+  .wc-block-components-product-button__button {
+  opacity: 0.1;
+}
 
 .backflow-docs__link.is-pdf {
   position: relative;
