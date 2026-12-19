@@ -385,7 +385,7 @@
     },
     "typography": {
       "fontFamily": "var(--wp--preset--font-family--custom-body)",
-      "fontSize": "16px",
+      "fontSize": "1rem",
       "fontWeight": "400",
       "letterSpacing": "-0.1px",
       "lineHeight": "1.6"
