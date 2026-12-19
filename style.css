@@ -14,18 +14,6 @@ Text Domain: backflow
   text-align: left;
 }
 
-.wp-block-woocommerce-product-details {
-  display: flex;
-  gap: var(--wp--preset--spacing--40);
-}
-.wp-block-woocommerce-product-details > .custom-left {
-  flex: 0 0 512px;
-}
-.wp-block-woocommerce-product-details > .custom-left + div {
-  flex: 1;
-  min-width: 0;
-}
-
 .woocommerce div.product form.cart .reset_variations {
   padding: 0.625rem 0.6875rem;
   border-radius: 9999px;
