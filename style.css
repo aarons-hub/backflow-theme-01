@@ -10,7 +10,7 @@ Text Domain: backflow
   text-align: left;
 }
 
-.woocommerce div.product form.cart .reset_variations {
+.woocommerce .product form.cart .reset_variations {
   padding: 0.625rem 0.6875rem;
   border-radius: 9999px;
   background-color: var(--wp--preset--color--custom-secondary);
@@ -101,24 +101,33 @@ Text Domain: backflow
 }
 .wc-block-product-gallery-large-image__container
   > .wc-block-product-gallery-large-image__wrapper[hidden] {
-  display: flex; /* override the browser's display:none for [hidden] */
-  position: absolute; /* lay hidden slides over the visible one */
+  display: flex;
+  position: absolute;
   inset: 0;
   opacity: 0;
-  visibility: hidden; /* keeps hidden slides out of screen readers and tab order */
+  visibility: hidden;
   pointer-events: none;
   transition:
     opacity 0.4s ease,
-    visibility 0s linear 0.4s; /* hide only after the fade ends */
+    visibility 0s linear 0.4s;
 }
 
 .woocommerce-tabs.wc-tabs-wrapper {
+  #tab-additional_information {
+    table.woocommerce-product-attributes.shop_attributes {
+      tbody {
+        tr.woocommerce-product-attributes-item {
+          td.woocommerce-product-attributes-item__value {
+            font-style: normal;
+          }
+        }
+      }
+    }
+  }
   ul.tabs.wc-tabs {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
     li#tab-title-additional_information.additional_information_tab {
       margin-bottom: 0;
-      a {
-      }
     }
   }
 }
