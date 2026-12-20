@@ -65,6 +65,12 @@ Text Domain: backflow
   }
 }
 
+:where(.wc-block-product-gallery-dialog__close-button) {
+  background-color: var(--wp--preset--color--black);
+  fill: var(--wc-highligh-text);
+  padding: var(--wp--preset--spacing--30);
+}
+
 .wc-block-product-filter-chips__item {
   padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
 }
