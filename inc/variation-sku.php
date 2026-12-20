@@ -1,39 +1,45 @@
 <?php
 
 /**
- * Variable products: show the chosen variation's SKU between its description
- * and its price, above Add to cart.
+ * Variable products: show the chosen variation's SKU in the SKU block.
  *
- * WooCommerce's SKU block shows the product's own SKU and doesn't change when
- * a size is picked. Each variation's description is sent with its data and
- * shown when a full combination is picked, so the SKU is added to the end of
- * it and appears and disappears with the rest of the variation's details.
+ * WooCommerce's SKU block changes with the chosen variation, but it prints
+ * nothing when the product itself has no SKU, so there is nothing to change.
+ * This prints the same markup for those products, hidden until a variation
+ * with a SKU is chosen. WooCommerce's own script fills it in.
  *
- * Loaded from functions.php only when WooCommerce is active.
+ * Works with the "Add to Cart + Options (Beta)" block. Loaded from
+ * functions.php after add-to-cart-options.php, only when WooCommerce is active.
  *
  * @package Backflow
  */
 
 /**
- * Add the SKU after the variation's description.
+ * Print the SKU block on a variable product's own page when it has no SKU.
  *
- * @param array                $data      Variation data.
- * @param WC_Product           $product   Parent product.
- * @param WC_Product_Variation $variation Variation.
- * @return array
+ * @param string   $block_content Block HTML, empty when the product has no SKU.
+ * @param array    $parsed_block  Parsed block, for its prefix and suffix.
+ * @param WP_Block $instance      Block instance, for the product ID.
+ * @return string
  */
-function backflow_variation_sku($data, $product, $variation)
+function backflow_variation_sku_block($block_content, $parsed_block, $instance)
 {
-	$sku = $variation->get_sku(); // Falls back to the product's SKU.
-	if ('' === $sku) {
-		return $data;
+	if ('' !== trim($block_content) || isset($instance->context['query']['isProductCollectionBlock'])) {
+		return $block_content;
 	}
-	$data['variation_description'] .= sprintf(
-		'<p class="variation-sku">%s <span class="sku">%s</span></p>',
-		esc_html__('SKU:', 'backflow'),
-		esc_html($sku)
+
+	$product = backflow_viewed_variable_product($instance->context['postId'] ?? 0);
+	if (!$product || $product->get_sku()) {
+		return $block_content;
+	}
+
+	wp_enqueue_script_module('woocommerce/product-elements');
+
+	return sprintf(
+		'<div class="wc-block-components-product-sku wc-block-grid__product-sku wp-block-woocommerce-product-sku product_meta wp-block-post-terms" data-wp-interactive="woocommerce/products" data-wp-bind--hidden="!state.productInContext.sku" hidden><span class="wp-block-post-terms__prefix">%s</span> <span class="sku" data-wp-text="state.productInContext.sku"></span> %s</div>',
+		wp_kses_post($parsed_block['attrs']['prefix'] ?? __('SKU: ', 'backflow')),
+		wp_kses_post($parsed_block['attrs']['suffix'] ?? '')
 	);
-	return $data;
 }
 
-add_filter('woocommerce_available_variation', 'backflow_variation_sku', 10, 3);
+add_filter('render_block_woocommerce/product-sku', 'backflow_variation_sku_block', 10, 3);

@@ -135,3 +135,8 @@ Text Domain: backflow
     }
   }
 }
+
+/* Variable products: no "SKU:" until a variation is chosen. */
+.wc-block-components-product-sku[hidden] {
+  display: none;
+}
