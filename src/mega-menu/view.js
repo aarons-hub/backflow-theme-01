@@ -75,9 +75,9 @@ class MegaMenu {
     // ESC key
     document.addEventListener("keydown", this.handleKeydown.bind(this));
 
-    // Backdrop hover closes all
+    // Backdrop hover closes menus opened by hover, not by click or keyboard
     if (this.backdrop) {
-      this.backdrop.addEventListener("mouseenter", () => this.closeAll());
+      this.backdrop.addEventListener("mouseenter", () => this.closeUnlocked());
     }
   }
 
@@ -148,7 +148,8 @@ class MegaMenu {
     if (btn) {
       const expanded = btn.getAttribute("aria-expanded") === "true";
 
-      if (expanded) {
+      // Only close if a click opened it. If hover opened it, the click keeps it open.
+      if (expanded && this.lockedOpen.get(btn)) {
         this.lockedOpen.set(btn, false);
         this.closeMenu(btn);
       } else {
@@ -215,6 +216,16 @@ class MegaMenu {
     button.setAttribute("aria-expanded", "false");
     this.lockedOpen.set(button, false);
     this.updateBackdrop();
+  }
+
+  closeUnlocked() {
+    document
+      .querySelectorAll(`${this.selectors.button}[aria-expanded="true"]`)
+      .forEach((btn) => {
+        if (!this.lockedOpen.get(btn)) {
+          this.closeMenu(btn);
+        }
+      });
   }
 
   closeAll() {
