@@ -44,21 +44,24 @@ Text Domain: backflow
 
 .backflow-docs__link.is-pdf {
   position: relative;
-  padding-left: 2.5rem;
+  display: flex;
+  align-content: center;
+  align-items: center;
+  border: 1px solid var(--wp--preset--color--custom-grey-five);
+  padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--30)
+    var(--wp--preset--spacing--25) var(--wp--preset--spacing--50);
 
   &::before {
-    /* Font Awesome: file-arrow-down. */
     content: "\f56d";
     font-family: "Font Awesome 7 Free";
     font-weight: 900;
-    font-size: 1.25rem;
+    font-size: 2rem;
     line-height: 2rem;
     text-align: center;
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 2rem;
-    height: 2rem;
+    top: 8px;
+    left: 12px;
+    color: var(--wc-primary);
   }
 }
 
@@ -148,4 +151,7 @@ Text Domain: backflow
   justify-content: flex-end;
   gap: 0;
   align-items: flex-end;
+}
+.wc-block-product-gallery-thumbnails__thumbnail {
+  border: 1px solid var(--wp--preset--color--custom-grey-five);
 }
