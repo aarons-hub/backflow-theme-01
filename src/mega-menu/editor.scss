@@ -1,0 +1,123 @@
+/**
+ * The following styles get applied inside the editor only.
+ */
+
+/* Theme mega menu styles */
+.wp-block-theme-blocks-mega-menu {
+  width: inherit;
+}
+.custom-mega-menu-wrapper {
+  > .wp-block-navigation {
+    &.mobile-menu-items {
+      display: none;
+    }
+  }
+  ul.wp-block-navigation.mega-menu-items {
+    list-style: none;
+    padding-left: 0px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    .mega-menu-item {
+      a.theme-mega-menu-link {
+        color: inherit;
+        text-decoration: none;
+        .wp-block-navigation-item__label {
+          font-weight: 400;
+          font-size: 16px;
+          font-family: var(--wp--preset--font-family--custom-body);
+          pointer-events: none;
+          color: inherit;
+        }
+        &:hover {
+          text-decoration: underline;
+          color: var(--wp--preset--color--custom-secondary);
+          .wp-block-navigation-item__label {
+            color: var(--wp--preset--color--custom-secondary);
+          }
+        }
+      }
+      .mega-menu-button {
+        color: inherit;
+        outline-offset: 4px;
+        cursor: pointer;
+        display: block;
+        background-color: transparent;
+        border-style: none;
+        padding-top: 0px;
+        .wp-block-navigation-item__label {
+          font-weight: 400;
+          font-size: 16px;
+          font-family: var(--wp--preset--font-family--custom-body);
+          pointer-events: none;
+          color: inherit;
+        }
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.6ch !important;
+          color: var(--wp--preset--color--custom-secondary);
+          .wp-block-navigation-item__label {
+            color: var(--wp--preset--color--custom-secondary);
+          }
+        }
+        .mega-menu-icon {
+          display: inline-block;
+          margin-left: 4px;
+          pointer-events: none;
+          transition: transform 0.3s;
+          svg {
+            width: 16px;
+            height: 8px;
+            fill: none;
+            path {
+              stroke: currentColor;
+              stroke-width: 1px;
+            }
+          }
+        }
+        &[aria-expanded="true"] .mega-menu-icon {
+          transform: rotate(180deg);
+        }
+      }
+      .mega-menu-content {
+        display: none;
+      }
+    }
+  }
+}
+
+// Custom styles for products menu in mega menu
+.default-mega-menu,
+.custom-about-us-menu,
+.custom-products-menu {
+  .wp-block-heading {
+    color: var(--wp--preset--color--custom-text-primary);
+  }
+  .wp-block-post-template {
+    .wp-block-post {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      .wp-block-post-featured-image {
+        img {
+          border: 1px solid var(--wp--preset--color--custom-primary-light);
+          border-radius: 10px;
+          max-width: 100px;
+          max-height: 100px;
+        }
+      }
+      .wp-block-post-title {
+        margin-top: 4px;
+        margin-bottom: 4px;
+        margin-block-start: 0;
+        margin-block-end: 0;
+        a {
+          font-size: 14px;
+          line-height: 1.6;
+          font-weight: 400;
+          color: var(--wp--preset--color--custom-grey-seven);
+        }
+      }
+    }
+  }
+}
