@@ -140,3 +140,12 @@ Text Domain: backflow
 .wc-block-components-product-sku[hidden] {
   display: none;
 }
+
+.wc-block-product-gallery-large-image__container {
+  border: 1px solid 1px solid var(--wp--preset--color--custom-grey-five);
+  .wc-block-next-previous-buttons {
+    justify-content: flex-end;
+    gap: 0;
+    align-items: flex-end;
+  }
+}
