@@ -76,13 +76,15 @@ function backflow_doc_admin_fields($product, $loop = null)
 	<?php
 	foreach (backflow_doc_fields() as $key => $field) {
 		woocommerce_wp_text_input(array(
-			'id'            => $key . $id_suffix,
-			'name'          => 'backflow_docs' . $name_suffix . '[' . $key . ']',
-			'label'         => $field['label'],
-			'value'         => $product->get_meta($key),
-			'type'          => 'url',
-			'placeholder'   => 'video' === $field['kind'] ? 'https://www.youtube.com/watch?v=…' : 'https://…/file.pdf',
-			'wrapper_class' => $wrapper,
+			'id'                => $key . $id_suffix,
+			'name'              => 'backflow_docs' . $name_suffix . '[' . $key . ']',
+			'label'             => $field['label'],
+			'value'             => $product->get_meta($key),
+			'type'              => 'url',
+			'placeholder'       => 'video' === $field['kind'] ? 'https://www.youtube.com/watch?v=…' : 'https://…/file.pdf',
+			'wrapper_class'     => $wrapper,
+			// PDF fields get a "Choose file" button (js/product-documents-admin.js).
+			'custom_attributes' => 'pdf' === $field['kind'] ? array('data-backflow-file' => 'application/pdf') : array(),
 		));
 	}
 }
@@ -204,7 +206,8 @@ function backflow_doc_save_variation($variation, $loop)
 add_action('woocommerce_admin_process_variation_object', 'backflow_doc_save_variation', 10, 2);
 
 /**
- * Turn on the parts search in variations, which load after the page.
+ * Turn on the parts search in variations, which load after the page, and add
+ * the Media Library buttons to the PDF fields.
  *
  * @return void
  */
@@ -217,6 +220,25 @@ function backflow_doc_admin_script()
 	wp_add_inline_script(
 		'wc-enhanced-select',
 		"jQuery(function ($) { $('#woocommerce-product-data').on('woocommerce_variations_loaded woocommerce_variations_added', function () { $(document.body).trigger('wc-enhanced-select-init'); }); });"
+	);
+
+	wp_enqueue_media();
+	wp_enqueue_script(
+		'backflow-product-documents-admin',
+		get_stylesheet_directory_uri() . '/js/product-documents-admin.js',
+		array('jquery', 'media-editor'),
+		filemtime(get_stylesheet_directory() . '/js/product-documents-admin.js'),
+		true
+	);
+	wp_localize_script('backflow-product-documents-admin', 'backflowDocsAdmin', array(
+		'button' => __('Choose file', 'backflow'),
+		'title'  => __('Choose a PDF', 'backflow'),
+		'select' => __('Use this file', 'backflow'),
+	));
+	wp_add_inline_style(
+		'woocommerce_admin_styles',
+		'.backflow-file-field{display:flex;gap:8px;align-items:center}'
+			. '.backflow-file-field input{flex:1;float:none!important;width:auto!important;margin:0!important}'
 	);
 }
 
