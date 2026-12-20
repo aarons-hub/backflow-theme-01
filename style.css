@@ -71,6 +71,10 @@ Text Domain: backflow
   padding: var(--wp--preset--spacing--30);
 }
 
+.wc-block-woocommerce-product-gallery-large-image__image--full-screen-on-click:hover {
+  cursor: pointer;
+}
+
 .wc-block-product-filter-chips__item {
   padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
 }
