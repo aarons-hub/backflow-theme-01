@@ -10,6 +10,7 @@
     justify-content: center;
     align-items: center;
     gap: 30px;
+    position: static;
     .mega-menu-item {
       a.theme-mega-menu-link {
         color: inherit;
@@ -78,7 +79,7 @@
         }
       }
       .mega-menu-content {
-        top: 118px;
+        top: 100%;
         background-color: transparent;
         color: initial;
         height: 100%;
