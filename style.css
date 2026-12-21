@@ -160,9 +160,9 @@ Text Domain: backflow
   display: none;
 }
 
-.wc-block-product-gallery-large-image__container {
+/* .wc-block-product-gallery-large-image__container {
   border: 1px solid var(--wp--preset--color--custom-grey-five);
-}
+} */
 .wc-block-next-previous-buttons {
   justify-content: flex-end;
   gap: 0;
@@ -174,4 +174,17 @@ Text Domain: backflow
 
 .wc-block-components-product-image img {
   border: 1px solid var(--wp--preset--color--custom-grey-five);
+}
+
+.wp-block-search.wp-block-search__button-only .wp-block-search__input {
+  flex-basis: 100% !important;
+  transition-duration: 5.5s !important;
+}
+
+:where(
+    .wp-site-blocks
+      :focus-visible:not(.wp-element-button, .wp-block-button__link)
+  ) {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
 }
