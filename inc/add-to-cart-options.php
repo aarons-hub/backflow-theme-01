@@ -44,8 +44,9 @@ function backflow_price_block_updates($product)
 
 /**
  * What js/add-to-cart-options.js needs for each variation: its documents, its
- * enquiry link if it's POA, and for logged-in shoppers its price, when the
- * Product Price block won't show it.
+ * link for the Enquire about this button, its enquiry link again if it's POA,
+ * and for logged-in shoppers its price, when the Product Price block won't
+ * show it.
  *
  * @param WC_Product_Variable $product Variable product.
  * @return array Variation ID => data.
@@ -56,7 +57,10 @@ function backflow_options_data($product)
 	$data       = array();
 
 	foreach ($product->get_available_variations('objects') as $variation) {
-		$item = array('docs' => backflow_docs_html($variation));
+		$item = array(
+			'docs' => backflow_docs_html($variation),
+			'link' => backflow_poa_enquiry_url($variation),
+		);
 		if (backflow_is_poa($variation)) {
 			$item['enquiry'] = backflow_poa_enquiry_url($variation);
 		} elseif ($send_price) {
@@ -115,7 +119,38 @@ function backflow_options_wrapper($block_content, $parsed_block, $instance)
 	);
 }
 
+/**
+ * An "Enquire about this" button after Add to cart (or Login for pricing), on
+ * every product page, for shoppers who aren't ready to buy. On variable
+ * products the script points it at the chosen variation, and hides it while
+ * a POA variation shows its own.
+ *
+ * Priority 2, after the wrapper (1) and before the shipping note (5).
+ *
+ * @param string   $block_content Block HTML.
+ * @param array    $parsed_block  Unused.
+ * @param WP_Block $instance      Block instance, for the product ID.
+ * @return string
+ */
+function backflow_options_enquire_button($block_content, $parsed_block, $instance)
+{
+	$product_id = !empty($instance->context['postId']) ? $instance->context['postId'] : get_the_ID();
+	if (!is_product() || get_queried_object_id() !== (int) $product_id) {
+		return $block_content;
+	}
+	$product = wc_get_product($product_id);
+	if (!$product) {
+		return $block_content;
+	}
+	return $block_content . sprintf(
+		'<div class="wp-block-button backflow-enquire"><a class="wp-block-button__link wp-element-button" href="%s" data-backflow-enquire>%s</a></div>',
+		esc_url(backflow_poa_enquiry_url($product)),
+		esc_html__('Enquire about this', 'backflow')
+	);
+}
+
 add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_options_wrapper', 1, 3);
+add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_options_enquire_button', 2, 3);
 add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_shipping_info_after_add_to_cart', 5);
 add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_docs_after_add_to_cart', 10, 3);
 
@@ -221,7 +256,8 @@ function backflow_options_style()
 		'.backflow-options.is-poa .wc-block-components-product-button,'
 			. '.backflow-options.is-poa .backflow-login,'
 			. '.backflow-options.is-poa .wc-block-add-to-cart-with-options__quantity-selector,'
-			. '.backflow-options__poa[hidden]{display:none!important}'
+			. '.backflow-options__poa[hidden],'
+			. '.backflow-options.is-poa + .backflow-enquire{display:none!important}'
 			. '.backflow-clear-variations{display:none;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}'
 			. '.wp-block-add-to-cart-with-options:has([role="radio"][aria-checked="true"]) .backflow-clear-variations{display:inline-block}'
 	);

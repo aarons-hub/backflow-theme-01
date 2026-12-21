@@ -1,7 +1,7 @@
 /**
  * "Add to Cart + Options (Beta)" block: when a variation is chosen, show its
- * documents, and its enquiry button if it's Price on application. Also runs
- * the "Clear selection" button.
+ * documents, and its enquiry button if it's Price on application, and point
+ * Enquire about this at it. Also runs the "Clear selection" button.
  *
  * The chosen variation's ID is in a data-variation-id attribute, which is
  * removed when there isn't one (see backflow_options_wrapper()).
@@ -30,6 +30,8 @@
 	var poa = wrapper.querySelector('.backflow-options__poa');
 	var docs = document.querySelector('[data-backflow-docs]');
 	var price = document.querySelector('[data-backflow-price]');
+	var enquire = document.querySelector('[data-backflow-enquire]');
+	var productLink = enquire ? enquire.href : '';
 	var productDocs = docs ? docs.innerHTML : '';
 	var current = '';
 
@@ -49,6 +51,9 @@
 		}
 		if (price) {
 			price.innerHTML = (variation && variation.price) || '';
+		}
+		if (enquire) {
+			enquire.href = (variation && variation.link) || productLink;
 		}
 		if (enquiry) {
 			poa.querySelector('a').href = enquiry;
