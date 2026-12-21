@@ -196,9 +196,10 @@ Text Domain: backflow
     align-content: center;
     align-items: center;
     border: 1px solid var(--wp--preset--color--custom-grey-five);
-    padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--30)
-      var(--wp--preset--spacing--25) var(--wp--preset--spacing--60);
-    background-color: var(--wp--preset--color--custom-grey-five);
+    padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--30)
+      var(--wp--preset--spacing--30) var(--wp--preset--spacing--70);
+    background-color: var(--wp--preset--color--custom-grey-two);
+    min-height: 100px;
 
     &::before {
       content: "\f0d1";
