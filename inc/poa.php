@@ -96,6 +96,26 @@ function backflow_poa_purchasable($purchasable, $variation)
 add_filter('woocommerce_variation_is_purchasable', 'backflow_poa_purchasable', 10, 2);
 
 /**
+ * Keep published POA variations visible when they have no price. WooCommerce
+ * hides any variation without one, so its options would disappear.
+ *
+ * @param bool                 $visible      Whether the variation is visible.
+ * @param int                  $variation_id Variation ID.
+ * @param int                  $product_id   Parent product ID.
+ * @param WC_Product_Variation $variation    Variation.
+ * @return bool
+ */
+function backflow_poa_visible($visible, $variation_id, $product_id, $variation)
+{
+	if (!$visible && 'publish' === get_post_status($variation_id) && backflow_is_poa($variation)) {
+		return true;
+	}
+	return $visible;
+}
+
+add_filter('woocommerce_variation_is_visible', 'backflow_poa_visible', 10, 4);
+
+/**
  * Leave POA variations out of the variable product's price range, so shop and
  * category cards never show their price. An empty price is skipped by
  * WooCommerce when it builds the range.
