@@ -42,29 +42,6 @@ Text Domain: backflow
   opacity: 0.1;
 }
 
-.backflow-docs__link.is-pdf {
-  position: relative;
-  display: flex;
-  align-content: center;
-  align-items: center;
-  border: 1px solid var(--wp--preset--color--custom-grey-five);
-  padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--30)
-    var(--wp--preset--spacing--25) var(--wp--preset--spacing--60);
-
-  &::before {
-    content: "\f56d";
-    font-family: "Font Awesome 7 Free";
-    font-weight: 900;
-    font-size: 2rem;
-    line-height: 2rem;
-    text-align: center;
-    position: absolute;
-    top: 8px;
-    left: 12px;
-    color: var(--wc-primary);
-  }
-}
-
 :where(.wc-block-product-gallery-dialog__close-button) {
   background-color: var(--wp--preset--color--black);
   fill: var(--wc-highligh-text);
@@ -183,5 +160,32 @@ Text Domain: backflow
   .wc-block-components-product-image img {
     outline: 1px solid var(--wp--preset--color--custom-grey-five);
     outline-offset: -1px;
+  }
+
+  .backflow-docs__link.is-pdf {
+    position: relative;
+    display: flex;
+    align-content: center;
+    align-items: center;
+    border: 1px solid var(--wp--preset--color--custom-grey-five);
+    padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--30)
+      var(--wp--preset--spacing--25) var(--wp--preset--spacing--60);
+
+    &::before {
+      content: "\f15c";
+      font-family: "Font Awesome 7 Free";
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 2rem;
+      text-align: center;
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      color: var(--wc-primary);
+    }
+  }
+  button.backflow-clear-variations {
+    border: 1px solid var(--wp--preset--color--custom-grey-five);
+    padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
   }
 }
