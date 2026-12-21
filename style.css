@@ -172,10 +172,6 @@ Text Domain: backflow
   border: 1px solid var(--wp--preset--color--custom-grey-five);
 }
 
-.wc-block-components-product-image img {
-  border: 1px solid var(--wp--preset--color--custom-grey-five);
-}
-
 :where(
     .wp-site-blocks
       :focus-visible:not(.wp-element-button, .wp-block-button__link)
@@ -187,5 +183,10 @@ Text Domain: backflow
 .custom-backflow-theme {
   .wp-block-search__inside-wrapper .wp-block-search__button.wp-element-button {
     padding-right: 10px;
+  }
+
+  .wc-block-components-product-image img {
+    outline: 1px solid var(--wp--preset--color--custom-grey-five);
+    outline-offset: -1px;
   }
 }
