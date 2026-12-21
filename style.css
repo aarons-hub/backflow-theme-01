@@ -191,6 +191,26 @@ Text Domain: backflow
     text-decoration: none;
   }
   .backflow-shipping-info {
+    position: relative;
+    display: flex;
+    align-content: center;
+    align-items: center;
+    border: 1px solid var(--wp--preset--color--custom-grey-five);
+    padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--30)
+      var(--wp--preset--spacing--25) var(--wp--preset--spacing--60);
     background-color: var(--wp--preset--color--custom-grey-five);
+
+    &::before {
+      content: "\f0d1";
+      font-family: "Font Awesome 7 Free";
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 2rem;
+      text-align: center;
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      color: var(--wc-primary);
+    }
   }
 }
