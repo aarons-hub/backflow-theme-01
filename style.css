@@ -174,7 +174,7 @@ Text Domain: backflow
     &::before {
       content: "\f15c";
       font-family: "Font Awesome 7 Free";
-      font-weight: 900;
+      font-weight: 400;
       font-size: 2rem;
       line-height: 2rem;
       text-align: center;
