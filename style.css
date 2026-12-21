@@ -75,6 +75,12 @@ Text Domain: backflow
   cursor: pointer;
 }
 
+.wp-block-woocommerce-product-meta {
+  > .wp-block-group {
+    flex-wrap: wrap;
+  }
+}
+
 .wc-block-product-filter-chips__item {
   padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
 }
