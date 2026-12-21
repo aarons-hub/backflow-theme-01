@@ -19,7 +19,7 @@ function backflow_shipping_info_html()
 	return sprintf(
 		'<p class="backflow-shipping-info has-small-font-size"><em>%s <a href="%s">%s</a></em></p>',
 		esc_html__('Flat rate $35 Australia-wide. Rural orders may take longer.', 'backflow'),
-		esc_url(home_url('/shipping-delivery/')),
+		esc_url(home_url('/delivery-policy/')),
 		esc_html__('Please see shipping details for more.', 'backflow')
 	);
 }
