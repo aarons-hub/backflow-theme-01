@@ -190,4 +190,7 @@ Text Domain: backflow
     font-family: var(--wp--preset--font-family--custom-body);
     text-decoration: none;
   }
+  .backflow-shipping-info {
+    background-color: var(--wp--preset--color--custom-grey-five);
+  }
 }
