@@ -160,9 +160,6 @@ Text Domain: backflow
   display: none;
 }
 
-/* .wc-block-product-gallery-large-image__container {
-  border: 1px solid var(--wp--preset--color--custom-grey-five);
-} */
 .wc-block-next-previous-buttons {
   justify-content: flex-end;
   gap: 0;
@@ -172,19 +169,17 @@ Text Domain: backflow
   border: 1px solid var(--wp--preset--color--custom-grey-five);
 }
 
-:where(
-    .wp-site-blocks
-      :focus-visible:not(.wp-element-button, .wp-block-button__link)
-  ) {
-  outline: 2px solid currentcolor;
-  outline-offset: 2px;
-}
-
+/* ///////////////////Begin custom styles ///////////////// */
 .custom-backflow-theme {
   .wp-block-search__inside-wrapper .wp-block-search__button.wp-element-button {
     padding-right: 10px;
   }
-
+  form.wp-block-search
+    .wp-block-search__inside-wrapper
+    input.wp-block-search__input:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+  }
   .wc-block-components-product-image img {
     outline: 1px solid var(--wp--preset--color--custom-grey-five);
     outline-offset: -1px;
