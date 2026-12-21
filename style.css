@@ -176,11 +176,6 @@ Text Domain: backflow
   border: 1px solid var(--wp--preset--color--custom-grey-five);
 }
 
-.wp-block-search.wp-block-search__button-only .wp-block-search__input {
-  flex-basis: 100% !important;
-  transition-duration: 5.5s !important;
-}
-
 :where(
     .wp-site-blocks
       :focus-visible:not(.wp-element-button, .wp-block-button__link)
