@@ -185,7 +185,7 @@ Text Domain: backflow
 }
 
 .custom-backflow-theme {
-  :root :where(.wp-element-button, .wp-block-button__link) {
+  .wp-block-search__inside-wrapper .wp-block-search__button.wp-element-button {
     padding-right: 10px;
   }
 }
