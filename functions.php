@@ -9,6 +9,7 @@
 // Theme styles and scripts.
 require_once get_stylesheet_directory() . '/inc/enqueue-theme-css.php';
 require_once get_stylesheet_directory() . '/inc/enqueue-theme-fonts.php';
+require_once get_stylesheet_directory() . '/inc/body-class.php';
 require_once get_stylesheet_directory() . '/inc/mega-menu.php';
 
 // WooCommerce customisations.
