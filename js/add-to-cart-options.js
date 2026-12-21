@@ -1,11 +1,26 @@
 /**
  * "Add to Cart + Options (Beta)" block: when a variation is chosen, show its
- * documents, and its enquiry button if it's Price on application.
+ * documents, and its enquiry button if it's Price on application. Also runs
+ * the "Clear selection" button.
  *
  * The chosen variation's ID is in a data-variation-id attribute, which is
  * removed when there isn't one (see backflow_options_wrapper()).
  */
 (function () {
+	// "Clear selection": clicking a chosen option unchooses it.
+	document.addEventListener('click', function (e) {
+		var button = e.target.closest('.backflow-clear-variations');
+		if (!button) {
+			return;
+		}
+		button
+			.closest('.wp-block-add-to-cart-with-options')
+			.querySelectorAll('[role="radio"][aria-checked="true"]')
+			.forEach(function (option) {
+				option.click();
+			});
+	});
+
 	var wrapper = document.querySelector('.backflow-options');
 	if (!wrapper) {
 		return;

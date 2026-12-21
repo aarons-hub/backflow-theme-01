@@ -147,6 +147,20 @@ function backflow_options_price_block($block_content, $parsed_block, $instance)
 add_filter('render_block_woocommerce/product-price', 'backflow_options_price_block', 10, 3);
 
 /**
+ * A "Clear selection" button after the options, shown once one is chosen.
+ * js/add-to-cart-options.js clears them.
+ *
+ * @param string $block_content Block HTML.
+ * @return string
+ */
+function backflow_options_clear_button($block_content)
+{
+	return $block_content . '<button type="button" class="backflow-clear-variations">' . esc_html__('Clear selection', 'backflow') . '</button>';
+}
+
+add_filter('render_block_woocommerce/add-to-cart-with-options-variation-selector', 'backflow_options_clear_button');
+
+/**
  * POA variations have no price to show: the block would otherwise print it.
  *
  * @param string     $html    Price HTML.
@@ -208,6 +222,8 @@ function backflow_options_style()
 			. '.backflow-options.is-poa .backflow-login,'
 			. '.backflow-options.is-poa .wc-block-add-to-cart-with-options__quantity-selector,'
 			. '.backflow-options__poa[hidden]{display:none!important}'
+			. '.backflow-clear-variations{display:none;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}'
+			. '.wp-block-add-to-cart-with-options:has([role="radio"][aria-checked="true"]) .backflow-clear-variations{display:inline-block}'
 	);
 }
 
