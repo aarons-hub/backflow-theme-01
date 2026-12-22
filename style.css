@@ -230,4 +230,15 @@ Text Domain: backflow
       }
     }
   }
+  .backflow-member-price {
+    display: inline-block;
+    margin-left: 0.75rem;
+    padding: 0.15em 0.5em;
+    background: var(--wp--preset--color--custom-secondary);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
 }
