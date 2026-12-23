@@ -1,0 +1,76 @@
+/* Header alert styles */
+.header-alerts {
+	background-color: var(--wp--preset--color--custom-secondary);
+	color: var(--wp--preset--color--white);
+	padding: 8px 16px;
+
+	&[hidden] {
+		display: none !important;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+	}
+
+	.header-alerts-container {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		max-width: var(--wp--style--global--wide-size, 1340px);
+		margin: 0 auto;
+		padding-right: 40px;
+	}
+
+	.header-alert-content {
+		> :first-child {
+			margin-top: 0;
+		}
+		> :last-child {
+			margin-bottom: 0;
+		}
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			color: inherit;
+			margin-top: 5px;
+			margin-bottom: 3px;
+		}
+		p {
+			margin-top: 0;
+			margin-bottom: 6px;
+		}
+	}
+
+	.header-alerts-close {
+		position: absolute;
+		top: 50%;
+		right: 0;
+		transform: translateY(-50%);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			background-color: rgba(0, 0, 0, 0.15);
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+}

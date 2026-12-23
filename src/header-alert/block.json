@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "theme-blocks/header-alert",
+  "version": "0.1.0",
+  "title": "Header alert",
+  "category": "widgets",
+  "icon": "info",
+  "description": "Shows the header alerts that are set to Show.",
+  "example": {},
+  "supports": {
+    "inserter": false,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "spacing": {
+      "blockGap": true,
+      "margin": true,
+      "padding": true
+    },
+    "customClassName": true,
+    "className": true
+  },
+  "textdomain": "backflow",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

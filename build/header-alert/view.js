@@ -1,0 +1,1 @@
+document.addEventListener("click",function(e){const t=e.target.closest(".header-alerts-close");if(!t)return;const s=t.closest(".header-alerts");if(s){s.hidden=!0;try{sessionStorage.setItem("backflowHeaderAlertClosed",s.dataset.alertKey||"1")}catch(e){}}});

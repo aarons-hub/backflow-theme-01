@@ -11,6 +11,7 @@ require_once get_stylesheet_directory() . '/inc/enqueue-theme-css.php';
 require_once get_stylesheet_directory() . '/inc/enqueue-theme-fonts.php';
 require_once get_stylesheet_directory() . '/inc/body-class.php';
 require_once get_stylesheet_directory() . '/inc/mega-menu.php';
+require_once get_stylesheet_directory() . '/inc/header-alert.php';
 
 // WooCommerce customisations.
 if (class_exists('WooCommerce')) {
