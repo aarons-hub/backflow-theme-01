@@ -264,13 +264,7 @@ Text Domain: backflow
     border: none;
   }
 
-  .header-alerts .header-alerts-container {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 0 auto;
-    max-width: var(--wp--style--global--wide-size, 1340px);
-    padding-right: 40px;
-    position: relative;
+  .header-alerts .header-alert-content p {
+    margin-bottom: 0px;
   }
 }
