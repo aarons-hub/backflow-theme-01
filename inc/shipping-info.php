@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Shipping note on product pages, after the add-to-cart block and before
- * the product documents.
+ * Shipping note on product pages, after the product details block
+ * (Additional information).
  *
  * Loaded from functions.php only when WooCommerce is active.
  *
@@ -25,13 +25,12 @@ function backflow_shipping_info_html()
 }
 
 /**
- * Add the note after the add-to-cart block on product pages. Priority 5 puts
- * it before the documents box, which is added at 10.
+ * Add the note after the product details block on product pages.
  *
  * @param string $block_content Block HTML.
  * @return string
  */
-function backflow_shipping_info_after_add_to_cart($block_content)
+function backflow_shipping_info_after_details($block_content)
 {
 	if (!is_product()) {
 		return $block_content;
@@ -39,4 +38,4 @@ function backflow_shipping_info_after_add_to_cart($block_content)
 	return $block_content . backflow_shipping_info_html();
 }
 
-add_filter('render_block_woocommerce/add-to-cart-form', 'backflow_shipping_info_after_add_to_cart', 5);
+add_filter('render_block_woocommerce/product-details', 'backflow_shipping_info_after_details');

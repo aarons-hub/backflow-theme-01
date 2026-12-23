@@ -4,12 +4,12 @@
  * Support for WooCommerce's "Add to Cart + Options (Beta)" block.
  *
  * That block doesn't use the variation data or events of the original "Add to
- * Cart with Options" block, so the shipping note, product documents and Price
- * on application features are connected to it here. The original block's
+ * Cart with Options" block, so the product documents and Price on
+ * application features are connected to it here. The original block's
  * versions stay in their own files, so either block can be used.
  *
- * Loaded from functions.php after shipping-info.php, product-documents.php
- * and poa.php, only when WooCommerce is active.
+ * Loaded from functions.php after product-documents.php and poa.php, only
+ * when WooCommerce is active.
  *
  * @package Backflow
  */
@@ -151,7 +151,6 @@ function backflow_options_enquire_button($block_content, $parsed_block, $instanc
 
 add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_options_wrapper', 1, 3);
 add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_options_enquire_button', 2, 3);
-add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_shipping_info_after_add_to_cart', 5);
 add_filter('render_block_woocommerce/add-to-cart-with-options', 'backflow_docs_after_add_to_cart', 10, 3);
 
 /**
