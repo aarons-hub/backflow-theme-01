@@ -11,6 +11,12 @@
  * @var WP_Block $block      Block instance.
  */
 
+// Show once per page, and tell the automatic insertion the block is placed.
+if (!empty($GLOBALS['backflow_header_alert_rendered']) && !wp_is_serving_rest_request()) {
+	return;
+}
+$GLOBALS['backflow_header_alert_rendered'] = true;
+
 $alerts = backflow_get_header_alerts();
 
 if (!$alerts) {

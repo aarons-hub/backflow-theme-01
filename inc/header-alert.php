@@ -185,7 +185,8 @@ function backflow_header_alert_key($alerts)
 }
 
 /**
- * Add the header alert block before the site header.
+ * Add the header alert block before the site header, unless it has been
+ * placed in the header or the page template with the block inserter.
  *
  * The header template part is edited in the Site Editor, so the block is
  * added here rather than in a template file.
@@ -196,9 +197,10 @@ function backflow_header_alert_key($alerts)
  */
 function backflow_header_alert_before_header($block_content, $block)
 {
-	static $done = false;
+	global $_wp_current_template_content;
 
-	if ($done || is_admin()) {
+	// Already shown: placed inside the header (rendered before this runs) or added here.
+	if (!empty($GLOBALS['backflow_header_alert_rendered']) || is_admin()) {
 		return $block_content;
 	}
 
@@ -210,7 +212,11 @@ function backflow_header_alert_before_header($block_content, $block)
 		return $block_content;
 	}
 
-	$done = true;
+	// Placed further down the page template: let that one show instead.
+	if (is_string($_wp_current_template_content)
+		&& has_block('theme-blocks/header-alert', $_wp_current_template_content)) {
+		return $block_content;
+	}
 
 	return render_block(array(
 		'blockName'    => 'theme-blocks/header-alert',

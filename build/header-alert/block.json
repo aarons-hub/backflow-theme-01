@@ -9,7 +9,7 @@
   "description": "Shows the header alerts that are set to Show.",
   "example": {},
   "supports": {
-    "inserter": false,
+    "multiple": false,
     "html": false,
     "color": {
       "background": true,
