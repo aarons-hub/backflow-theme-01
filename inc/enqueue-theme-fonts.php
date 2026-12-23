@@ -4,13 +4,6 @@
 function theme_fonts()
 {
     wp_enqueue_style(
-        'custom-theme-font-inter',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap',
-        array(),
-        null
-    );
-
-    wp_enqueue_style(
         'custom-theme-font-google-sans-flex',
         'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap',
         array(),

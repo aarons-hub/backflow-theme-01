@@ -110,6 +110,27 @@ Text Domain: backflow
       visibility 0s linear 0.4s;
   }
 
+  /* Fade and scale the gallery dialog in and out */
+  .wc-block-product-gallery-dialog {
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      display 0.3s allow-discrete;
+    &[open] {
+      opacity: 1;
+      transform: none;
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
   .woocommerce-tabs.wc-tabs-wrapper {
     ul.tabs.wc-tabs {
       margin-bottom: 0 !important;
