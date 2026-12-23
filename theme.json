@@ -192,8 +192,8 @@
           "slug": "poppins"
         },
         {
-          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
-          "name": "Inter",
+          "fontFamily": "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+          "name": "Manrope",
           "slug": "custom-body"
         }
       ],

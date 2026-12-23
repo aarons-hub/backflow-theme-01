@@ -11,6 +11,13 @@ function theme_fonts()
     );
 
     wp_enqueue_style(
+        'custom-theme-font-manrope',
+        'https://fonts.googleapis.com/css2?family=Google+Sans+Flex&family=Manrope:wght@200..800&display=swap',
+        array(),
+        null
+    );
+
+    wp_enqueue_style(
         'custom-theme-font-awesome',
         'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css',
         array(),
