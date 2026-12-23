@@ -30,7 +30,7 @@ $id  = wp_unique_id('header-alert-');
 	'id'             => $id,
 	'class'          => 'header-alerts',
 	'role'           => 'region',
-	'aria-label'     => esc_attr__('Site alerts', 'backflow'),
+	'aria-label'     => esc_attr__('Site messages', 'backflow'),
 	'data-alert-key' => $key,
 )); ?>>
 	<script>
@@ -48,7 +48,7 @@ $id  = wp_unique_id('header-alert-');
 				</div>
 			</div>
 		<?php endforeach; ?>
-		<button type="button" class="header-alerts-close" aria-label="<?php esc_attr_e('Close alert', 'backflow'); ?>">
+		<button type="button" class="header-alerts-close" aria-label="<?php esc_attr_e('Close message', 'backflow'); ?>">
 			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
 				<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
 			</svg>

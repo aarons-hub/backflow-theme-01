@@ -11,7 +11,7 @@ function EmptyAlerts() {
 	return (
 		<p className="header-alert-placeholder">
 			{__(
-				"Header alert: no alerts are set to Show. Add one under Header alerts.",
+				"Header message: no messages are set to Show. Add one under Header messages.",
 				"backflow",
 			)}
 		</p>

@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Header alerts.
+ * Header messages.
  *
- * A "Header alerts" admin section where each alert can be set to Show or Hide.
- * The theme-blocks/header-alert block shows the alerts set to Show, and is
+ * A "Header messages" admin section where each message can be set to Show or Hide.
+ * The theme-blocks/header-alert block shows the messages set to Show, and is
  * added before the site header automatically.
  */
 
@@ -29,13 +29,13 @@ function backflow_register_header_alert_post_type()
 {
 	register_post_type('header-alert', array(
 		'labels' => array(
-			'name'          => __('Header alerts', 'backflow'),
-			'singular_name' => __('Header alert', 'backflow'),
-			'menu_name'     => __('Header alerts', 'backflow'),
-			'all_items'     => __('All Header alerts', 'backflow'),
-			'edit_item'     => __('Edit Header alert', 'backflow'),
-			'view_item'     => __('View Header alert', 'backflow'),
-			'add_new_item'  => __('Add Header alert', 'backflow'),
+			'name'          => __('Header messages', 'backflow'),
+			'singular_name' => __('Header message', 'backflow'),
+			'menu_name'     => __('Header messages', 'backflow'),
+			'all_items'     => __('All Header messages', 'backflow'),
+			'edit_item'     => __('Edit Header message', 'backflow'),
+			'view_item'     => __('View Header message', 'backflow'),
+			'add_new_item'  => __('Add Header message', 'backflow'),
 			'add_new'       => __('Add New', 'backflow'),
 		),
 		'public'              => false,
@@ -56,7 +56,7 @@ function backflow_header_alert_meta_box()
 {
 	add_meta_box(
 		'backflow_header_alert_settings',
-		__('Header alert settings', 'backflow'),
+		__('Header message settings', 'backflow'),
 		'backflow_header_alert_meta_box_html',
 		'header-alert',
 		'side'
