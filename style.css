@@ -264,6 +264,9 @@ Text Domain: backflow
     border: none;
   }
 
+  .header-alerts {
+    background-color: var(--wp--preset--color--custom-red);
+  }
   .header-alerts .header-alert-content p {
     margin-bottom: 0px;
   }
