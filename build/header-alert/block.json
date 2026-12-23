@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "theme-blocks/header-alert",
   "version": "0.1.0",
-  "title": "Header alert",
+  "title": "Custom header alert",
   "category": "widgets",
   "icon": "info",
   "description": "Shows the header alerts that are set to Show.",
