@@ -148,9 +148,12 @@ Text Domain: backflow
     border: 1px solid var(--wp--preset--color--custom-grey-five);
   }
 
-  .wp-block-search__inside-wrapper .wp-block-search__button.wp-element-button {
+  header.wp-block-template-part
+    .wp-block-search__inside-wrapper
+    .wp-block-search__button.wp-element-button {
     padding-right: 10px;
   }
+
   form.wp-block-search
     .wp-block-search__inside-wrapper
     input.wp-block-search__input:focus-visible {
