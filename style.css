@@ -188,10 +188,11 @@ Text Domain: backflow
     }
   }
   button.backflow-clear-variations {
-    border: 1px solid var(--wp--preset--color--custom-grey-five);
+    border: 1px solid var(--wp--preset--color--custom-grey-six);
     padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
     font-family: var(--wp--preset--font-family--custom-body);
     text-decoration: none;
+    border-radius: 9999px;
   }
   .backflow-shipping-info {
     position: relative;
