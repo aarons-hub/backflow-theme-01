@@ -204,6 +204,23 @@ function backflow_save_variation_parts_group($variation, $loop)
 
 add_action('woocommerce_admin_process_variation_object', 'backflow_save_variation_parts_group', 10, 2);
 
+/**
+ * Give the Parts groups column in the products list a width, like
+ * WooCommerce's own Tags column, so its heading doesn't break mid-word.
+ *
+ * @return void
+ */
+function backflow_parts_group_column_style()
+{
+	$screen = get_current_screen();
+	if (!$screen || 'edit-product' !== $screen->id) {
+		return;
+	}
+	wp_add_inline_style('common', '.wp-list-table .column-taxonomy-' . BACKFLOW_PARTS_GROUP_TAX . ' { width: 11%; }');
+}
+
+add_action('admin_enqueue_scripts', 'backflow_parts_group_column_style');
+
 /*
  * Front end.
  */
