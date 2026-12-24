@@ -27,15 +27,20 @@ const BACKFLOW_PARTS_GROUP_KEY = '_backflow_parts_group';
 const BACKFLOW_PARTS_LIMIT = 40;
 
 /**
- * Register parts groups. They work like categories in the admin, but have no
- * pages of their own and don't appear in shop menus or filters.
+ * Register parts groups. They work like categories in the admin and can be
+ * used in the Product Filters block, but have no pages of their own and
+ * don't appear in menus.
+ *
+ * WooCommerce's taxonomy filter only offers public taxonomies, so this one is
+ * public; publicly_queryable, rewrite and query_var keep it off the front
+ * end apart from the filter.
  *
  * @return void
  */
 function backflow_register_parts_groups()
 {
 	register_taxonomy(BACKFLOW_PARTS_GROUP_TAX, 'product', array(
-		'labels'            => array(
+		'labels'             => array(
 			'name'              => __('Parts groups', 'backflow'),
 			'singular_name'     => __('Parts group', 'backflow'),
 			'menu_name'         => __('Parts groups', 'backflow'),
@@ -49,14 +54,17 @@ function backflow_register_parts_groups()
 			'search_items'      => __('Search parts groups', 'backflow'),
 			'not_found'         => __('No parts groups found', 'backflow'),
 		),
-		'public'            => false,
-		'show_ui'           => true,
-		'show_admin_column' => true,
-		'show_in_rest'      => true,
-		'hierarchical'      => true,
-		'rewrite'           => false,
-		'query_var'         => false,
-		'capabilities'      => array(
+		'public'             => true,
+		'publicly_queryable' => false,
+		'show_ui'            => true,
+		'show_in_nav_menus'  => false,
+		'show_tagcloud'      => false,
+		'show_admin_column'  => true,
+		'show_in_rest'       => true,
+		'hierarchical'       => true,
+		'rewrite'            => false,
+		'query_var'          => false,
+		'capabilities'       => array(
 			'manage_terms' => 'manage_product_terms',
 			'edit_terms'   => 'edit_product_terms',
 			'delete_terms' => 'delete_product_terms',
