@@ -188,6 +188,11 @@ Text Domain: backflow
       color: var(--wc-primary);
     }
   }
+  .backflow-docs__link.is-video {
+    &::before {
+      content: "\f1c8";
+    }
+  }
   button.backflow-clear-variations {
     border: 1px solid var(--wp--preset--color--custom-grey-six);
     padding: var(--wp--preset--spacing--25) var(--wp--preset--spacing--40);
