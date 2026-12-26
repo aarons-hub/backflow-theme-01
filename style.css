@@ -165,7 +165,8 @@ Text Domain: backflow
     outline-offset: -1px;
   }
 
-  .backflow-docs__link.is-pdf {
+  .backflow-docs__link.is-pdf,
+  .backflow-docs__link.is-video {
     position: relative;
     display: flex;
     align-content: center;
