@@ -190,7 +190,7 @@ Text Domain: backflow
   }
   .backflow-docs__link.is-video {
     &::before {
-      content: "\f1c8";
+      content: "\f144";
     }
   }
   button.backflow-clear-variations {
